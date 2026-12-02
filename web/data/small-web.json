@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-01T13:26:35Z",
+  "checked_at": "2026-12-02T09:02:26Z",
   "captures": {
     "julia-evans": {
       "status": "ok",
-      "checked_at": "2026-12-01T13:26:35Z",
-      "last_success_at": "2026-12-01T13:26:35Z",
+      "checked_at": "2026-12-02T09:02:26Z",
+      "last_success_at": "2026-12-02T09:02:26Z",
       "items": [
         {
           "title": "Replacing the old battery on rechargeable bike lights",
@@ -66,8 +66,8 @@
     },
     "evan-prodromou": {
       "status": "ok",
-      "checked_at": "2026-12-01T13:26:35Z",
-      "last_success_at": "2026-12-01T13:26:35Z",
+      "checked_at": "2026-12-02T09:02:26Z",
+      "last_success_at": "2026-12-02T09:02:26Z",
       "items": [
         {
           "title": "Birthday Inventory 2026",
@@ -129,9 +129,16 @@
     },
     "michael-geist": {
       "status": "ok",
-      "checked_at": "2026-12-01T13:26:35Z",
-      "last_success_at": "2026-12-01T13:26:35Z",
+      "checked_at": "2026-12-02T09:02:26Z",
+      "last_success_at": "2026-12-02T09:02:26Z",
       "items": [
+        {
+          "title": "The Three Branches of Digital Sovereignty: Why the Government’s New Definition of Sovereign AI Compute Falls Short on Data Sovereignty",
+          "url": "https://www.michaelgeist.ca/2026/12/the-three-branches-of-digital-sovereignty-why-the-governments-new-definition-of-sovereign-ai-compute-falls-short-on-data-sovereignty/?utm_source=rss&utm_medium=rss&utm_campaign=the-three-branches-of-digital-sovereignty-why-the-governments-new-definition-of-sovereign-ai-compute-falls-short-on-data-sovereignty",
+          "uid": "https://www.michaelgeist.ca/?p=22623",
+          "published": "2026-12-01T13:59:42Z",
+          "updated": ""
+        },
         {
           "title": "Multiple Violations, No Penalties: Why the CRTC’s Rulings Against Bell, Rogers and Telus Won’t Stop the Next Prohibited Wireless Charge",
           "url": "https://www.michaelgeist.ca/2026/11/multiple-violations-no-penalties-why-the-crtcs-rulings-against-bell-rogers-and-telus-wont-stop-the-next-prohibited-wireless-charge/?utm_source=rss&utm_medium=rss&utm_campaign=multiple-violations-no-penalties-why-the-crtcs-rulings-against-bell-rogers-and-telus-wont-stop-the-next-prohibited-wireless-charge",
@@ -180,26 +187,33 @@
           "uid": "https://www.michaelgeist.ca/?p=22569",
           "published": "2026-11-20T13:05:53Z",
           "updated": ""
-        },
-        {
-          "title": "Three Fixes for Lawful Access: Making the Case for Amending Bill C-22 at the Senate National Security Committee",
-          "url": "https://www.michaelgeist.ca/2026/11/three-fixes-for-lawful-access-making-the-case-for-amending-bill-c-22-at-the-senate-national-security-committee/?utm_source=rss&utm_medium=rss&utm_campaign=three-fixes-for-lawful-access-making-the-case-for-amending-bill-c-22-at-the-senate-national-security-committee",
-          "uid": "https://www.michaelgeist.ca/?p=22565",
-          "published": "2026-11-19T10:00:31Z",
-          "updated": ""
         }
       ]
     },
     "miss604": {
       "status": "ok",
-      "checked_at": "2026-12-01T13:26:35Z",
-      "last_success_at": "2026-12-01T13:26:35Z",
+      "checked_at": "2026-12-02T09:02:26Z",
+      "last_success_at": "2026-12-02T09:02:26Z",
       "items": [
+        {
+          "title": "Fleurs de Villes JOYEUX",
+          "url": "https://miss604.com/2026/12/fleurs-de-villes-joyeux/",
+          "uid": "https://miss604.com/?p=217611",
+          "published": "2026-12-01T15:00:00Z",
+          "updated": ""
+        },
         {
           "title": "Vancouver Whitecaps Host Western Conference Semifinal",
           "url": "https://miss604.com/2026/11/vancouver-whitecaps-host-western-conference-semifinal/",
           "uid": "https://miss604.com/?p=217635",
           "published": "2026-11-30T20:06:46Z",
+          "updated": ""
+        },
+        {
+          "title": "Free Holiday Events in Vancouver & The Valley 2026",
+          "url": "https://miss604.com/2026/11/free-holiday-events-in-vancouver-the-valley-2026/",
+          "uid": "https://miss604.com/?p=216485",
+          "published": "2026-11-30T20:00:00Z",
           "updated": ""
         },
         {
@@ -224,13 +238,6 @@
           "updated": ""
         },
         {
-          "title": "Free Holiday Events in Vancouver & The Valley 2026",
-          "url": "https://miss604.com/2026/11/free-holiday-events-in-vancouver-the-valley-2026/",
-          "uid": "https://miss604.com/?p=216485",
-          "published": "2026-11-28T20:00:00Z",
-          "updated": ""
-        },
-        {
           "title": "Adopt-a-Family, Holiday Hamper Programs in Vancouver",
           "url": "https://miss604.com/2026/11/adopt-a-family-holiday-hamper-programs-in-vancouver/",
           "uid": "https://miss604.com/?p=216490",
@@ -243,20 +250,13 @@
           "uid": "https://miss604.com/?p=217543",
           "published": "2026-11-26T17:44:36Z",
           "updated": ""
-        },
-        {
-          "title": "Things to do in Vancouver This Weekend Events November 27-29",
-          "url": "https://miss604.com/2026/11/things-to-do-in-vancouver-this-weekend-events-november/",
-          "uid": "https://miss604.com/?p=217477",
-          "published": "2026-11-25T22:00:00Z",
-          "updated": ""
         }
       ]
     },
     "hans-on-the-bike": {
       "status": "ok",
-      "checked_at": "2026-12-01T13:26:35Z",
-      "last_success_at": "2026-12-01T13:26:35Z",
+      "checked_at": "2026-12-02T09:02:26Z",
+      "last_success_at": "2026-12-02T09:02:26Z",
       "items": [
         {
           "title": "Ottawa Cycling Magazine – November 2026",
@@ -318,63 +318,63 @@
     },
     "the-tyee": {
       "status": "ok",
-      "checked_at": "2026-12-01T13:26:35Z",
-      "last_success_at": "2026-12-01T13:26:35Z",
+      "checked_at": "2026-12-02T09:02:26Z",
+      "last_success_at": "2026-12-02T09:02:26Z",
       "items": [
         {
-          "title": "Exonerated, Madu Blames ‘Wicked Conspiracy Against Me’",
-          "url": "https://thetyee.ca/News/2026/11/30/Exonerated-Madu-Blames-Wicked-Conspiracy-Against-Me/",
-          "uid": "https://thetyee.ca/News/2026/11/30/Exonerated-Madu-Blames-Wicked-Conspiracy-Against-Me/",
-          "published": "2026-11-30T20:30:00Z",
+          "title": "BC Shouldn’t Pit Harm Reduction Against Treatment, Doctor Says",
+          "url": "https://thetyee.ca/News/2026/12/02/BC-Harm-Reduction-Treatment/",
+          "uid": "https://thetyee.ca/News/2026/12/02/BC-Harm-Reduction-Treatment/",
+          "published": "2026-12-02T08:40:00Z",
           "updated": ""
         },
         {
-          "title": "Michael Tippett and His AI Media Machine",
-          "url": "https://thetyee.ca/News/2026/11/30/Michael-Tippett-AI-Media-Machine/",
-          "uid": "https://thetyee.ca/News/2026/11/30/Michael-Tippett-AI-Media-Machine/",
-          "published": "2026-11-30T08:40:00Z",
+          "title": "Wrap Up Your Holiday Shopping with These Eight Books",
+          "url": "https://thetyee.ca/Presents/2026/12/02/Wrap-Up-Holiday-Shopping-Eight-Books/",
+          "uid": "https://thetyee.ca/Presents/2026/12/02/Wrap-Up-Holiday-Shopping-Eight-Books/",
+          "published": "2026-12-02T08:30:00Z",
           "updated": ""
         },
         {
-          "title": "Danielle Smith Warns Party AGM Against Division",
-          "url": "https://thetyee.ca/Opinion/2026/11/30/Danielle-Smith-Warns-Party-AGM-Division/",
-          "uid": "https://thetyee.ca/Opinion/2026/11/30/Danielle-Smith-Warns-Party-AGM-Division/",
-          "published": "2026-11-30T08:30:00Z",
+          "title": "Antibiotics Are Losing Their Effectiveness. Meet Four Experts Fighting Back",
+          "url": "https://thetyee.ca/News/2026/12/02/Antibiotics-Losing-Effectiveness-Experts/",
+          "uid": "https://thetyee.ca/News/2026/12/02/Antibiotics-Losing-Effectiveness-Experts/",
+          "published": "2026-12-02T08:20:00Z",
           "updated": ""
         },
         {
-          "title": "Carney’s Pacific Link Pipeline Hits a Speed Bump",
-          "url": "https://thetyee.ca/News/2026/11/30/Pacific-Link-Pipeline-Hits-Speed-Bump/",
-          "uid": "https://thetyee.ca/News/2026/11/30/Pacific-Link-Pipeline-Hits-Speed-Bump/",
-          "published": "2026-11-30T08:20:00Z",
+          "title": "Local Bottle Depots Battling Encorp Warn of Fallout",
+          "url": "https://thetyee.ca/News/2026/12/02/Local-Bottle-Depots-Battling-Encorp/",
+          "uid": "https://thetyee.ca/News/2026/12/02/Local-Bottle-Depots-Battling-Encorp/",
+          "published": "2026-12-02T08:10:00Z",
           "updated": ""
         },
         {
-          "title": "Removal of SOGI Materials Is Censorship, Say Advocates",
-          "url": "https://thetyee.ca/News/2026/11/30/Removal-SOGI-Materials-Censorship-Advocates/",
-          "uid": "https://thetyee.ca/News/2026/11/30/Removal-SOGI-Materials-Censorship-Advocates/",
-          "published": "2026-11-30T08:10:00Z",
+          "title": "What Happens If the Conservatives Reverse Residential Zoning Changes?",
+          "url": "https://thetyee.ca/News/2026/12/01/Will-Conservatives-Reverse-Residential-Zoning-Changes/",
+          "uid": "https://thetyee.ca/News/2026/12/01/Will-Conservatives-Reverse-Residential-Zoning-Changes/",
+          "published": "2026-12-01T20:02:00Z",
           "updated": ""
         },
         {
-          "title": "What Happens When Winter Is No Longer Cold?",
-          "url": "https://thetyee.ca/Culture/2026/11/27/Nuisance-Bear-Film-Human-Animal-Relations-Warming-Planet/",
-          "uid": "https://thetyee.ca/Culture/2026/11/27/Nuisance-Bear-Film-Human-Animal-Relations-Warming-Planet/",
-          "published": "2026-11-28T01:40:00Z",
+          "title": "Disability Activism at the Museum of Vancouver",
+          "url": "https://thetyee.ca/Presents/2026/12/01/Disability-Activism-Museum-of-Vancouver/",
+          "uid": "https://thetyee.ca/Presents/2026/12/01/Disability-Activism-Museum-of-Vancouver/",
+          "published": "2026-12-01T08:30:00Z",
           "updated": ""
         },
         {
-          "title": "The Canadian Transformation of Paul Theroux",
-          "url": "https://thetyee.ca/Culture/2026/11/27/Canadian-Transformation-of-Paul-Theroux/",
-          "uid": "https://thetyee.ca/Culture/2026/11/27/Canadian-Transformation-of-Paul-Theroux/",
-          "published": "2026-11-28T01:10:00Z",
+          "title": "Please Advise! Is Kraft Dinner Political Poison?",
+          "url": "https://thetyee.ca/Opinion/2026/12/01/Please-Advise-Is-Kraft-Dinner-Political-Poison/",
+          "uid": "https://thetyee.ca/Opinion/2026/12/01/Please-Advise-Is-Kraft-Dinner-Political-Poison/",
+          "published": "2026-12-01T08:30:00Z",
           "updated": ""
         },
         {
-          "title": "BC Conservatives Give Up on Climate Change Battle",
-          "url": "https://thetyee.ca/Opinion/2026/11/27/BC-Conservatives-Give-Up-Climate-Battle/",
-          "uid": "https://thetyee.ca/Opinion/2026/11/27/BC-Conservatives-Give-Up-Climate-Battle/",
-          "published": "2026-11-27T20:53:00Z",
+          "title": "What Our Housing Crisis Numbers Do Not Measure",
+          "url": "https://thetyee.ca/Analysis/2026/12/01/What-Our-Housing-Crisis-Numbers-Do-Not-Measure/",
+          "uid": "https://thetyee.ca/Analysis/2026/12/01/What-Our-Housing-Crisis-Numbers-Do-Not-Measure/",
+          "published": "2026-12-01T08:20:00Z",
           "updated": ""
         }
       ]
