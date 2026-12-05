@@ -53,6 +53,14 @@ def main():
                 directory = json.loads((ROOT / 'web/data/feed-directory.json').read_text())
                 expect(page.locator('#directory-cards article')).to_have_count(min(12, len(directory['feeds'])))
                 expect(page.locator('#directory-meta')).to_contain_text(f"{len(directory['feeds'])} checked feeds")
+                subject = directory['subjects'][0]
+                shortcut = page.locator('#subject-shortcuts button').first
+                shortcut.click()
+                expect(shortcut).to_have_attribute('aria-pressed', 'true')
+                expect(page.locator('#directory-cards article')).to_have_count(min(12,len(subject['feeds'])))
+                expect(page.locator('#community-link')).to_have_attribute('href','https://coolcode.ca/directory/#'+subject['id'])
+                shortcut.click()
+                assert requests == []
                 page.screenshot(path=str(screenshots / 'directory-desktop.png'), full_page=True)
                 if len(directory['feeds']) > 12:
                     page.locator('#directory-more').click()

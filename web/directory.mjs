@@ -14,11 +14,21 @@ export function normalizeDirectory(raw){
     return {id:f.id,title,url,site,category:f.category,description,tags:f.tags.map(t=>plainText(t,40)).filter(Boolean),verification:{checked_at:validDate(verification.checked_at),fetched_at:validDate(verification.fetched_at),format:verification.format,entry_count:verification.entry_count,latest_entry_at:validDate(verification.latest_entry_at)}};
   });
   if(!validDate(raw.reviewed_at))throw new Error('Directory review date is missing.');
-  return {schema:raw.schema,reviewed_at:validDate(raw.reviewed_at),categories,feeds};
+  const subjectIds=new Set();
+  const subjects=(raw.subjects||[]).map(s=>{
+    if(!/^[a-z][a-z0-9-]*$/.test(s.id)||subjectIds.has(s.id)||!plainText(s.title,80)||
+      !Array.isArray(s.feeds)||!s.feeds.length||new Set(s.feeds).size!==s.feeds.length||
+      s.feeds.some(id=>!seenIds.has(id)))throw Error('Invalid community subject.');
+    subjectIds.add(s.id);
+    return {id:s.id,title:plainText(s.title,80),feeds:[...s.feeds]};
+  });
+  return {schema:raw.schema,reviewed_at:validDate(raw.reviewed_at),categories,feeds,subjects};
 }
 export function directoryMatches(directory,{category='',query=''}={}){
   const names=new Map(directory.categories.map(c=>[c.id,c.title]));const terms=query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return directory.feeds.filter(f=>(!category||f.category===category)&&terms.every(t=>`${f.title} ${f.description} ${f.tags.join(' ')} ${names.get(f.category)}`.toLocaleLowerCase().includes(t)));
+  const subject=directory.subjects.find(s=>'community-'+s.id===category);
+  const pool=subject?subject.feeds.map(id=>directory.feeds.find(f=>f.id===id)):directory.feeds;
+  return pool.filter(f=>(subject||!category||f.category===category)&&terms.every(t=>`${directory.subjects.filter(s=>s.feeds.includes(f.id)).map(s=>s.title).join(' ')} ${f.title} ${f.description} ${f.tags.join(' ')} ${names.get(f.category)}`.toLocaleLowerCase().includes(t)));
 }
 export function directorySubscriptions(directory,ids){
   const wanted=new Set(ids),categories=new Map(directory.categories.map(c=>[c.id,c.title]));

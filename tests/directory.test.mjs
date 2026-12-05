@@ -40,3 +40,13 @@ test('CoolCode revision and StatCan subscriptions preserve an existing private w
  assert.equal(result.added,candidateIds.length);assert.deepEqual(source,before);assert.equal(result.workspace.feeds[0].folder,'Personal local news');assert.equal(result.workspace.items.length,0);
  for(const f of directory.feeds.filter(f=>candidateIds.includes(f.id))){assert.ok(f.url.startsWith('https://raw.githubusercontent.com/jsdyer/'));assert.ok(f.site.startsWith('https://coolcode.ca/'));}
 });
+
+test('community lists span folders, retain editorial order and reject dangling members',()=>{
+ for(const s of directory.subjects){
+   const matches=directoryMatches(directory,{category:"community-"+s.id});
+   assert.deepEqual(matches.map(f=>f.id),s.feeds);
+   assert.equal(directorySubscriptions(directory,s.feeds).length,s.feeds.length);
+ }
+ const broken=structuredClone(raw);broken.subjects[0].feeds.push('missing');
+ assert.throws(()=>normalizeDirectory(broken));
+});

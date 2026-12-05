@@ -89,11 +89,18 @@ function addRecommendations(ids){try{const added=addFeeds(workspace,directorySub
 function renderDirectory(){
   if(!directory)return;
   const names=new Map(directory.categories.map(c=>[c.id,c.title])),category=$('#directory-category').value,query=$('#directory-search').value;
+  const subject=directory.subjects.find(s=>'community-'+s.id===category);
+  $('#subject-links').hidden=!subject;
+  for(const b of $('#subject-shortcuts').children)b.setAttribute('aria-pressed',String(b.value===category));
+  if(subject){
+    $('#community-link').href='https://coolcode.ca/directory/#'+subject.id;
+    $('#channel-link').href='https://coolcode.ca/channelqueue/?subject='+subject.id;
+  }
   const matches=directoryMatches(directory,{category,query}),subscribed=new Set(workspace.feeds.filter(f=>f.kind==='remote').map(f=>f.url));
-  $('#directory-meta').textContent=`${directory.feeds.length} checked feeds across ${directory.categories.length} CoolCode topics · Reviewed ${new Date(directory.reviewed_at).toLocaleDateString(undefined,{dateStyle:'medium'})}`;
+  $('#directory-meta').textContent=`${directory.feeds.length} checked feeds across ${directory.categories.length} topics and ${directory.subjects.length} community lists · Directory edited ${new Date(directory.reviewed_at).toLocaleDateString(undefined,{dateStyle:'medium'})}`;
   $('#directory-count').textContent=`${matches.length} ${matches.length===1?'recommendation':'recommendations'}${matches.length>directoryShown?` · showing ${directoryShown}`:''}`;
   $('#directory-more').hidden=matches.length<=directoryShown;$('#directory-empty').hidden=matches.length!==0;
-  const pack=directoryMatches(directory,{category});const packButton=$('#add-topic');packButton.hidden=!category||!!query.trim();packButton.textContent=`Add ${pack.length} feeds in this topic`;packButton.disabled=pack.every(f=>subscribed.has(f.url));
+  const pack=directoryMatches(directory,{category});const packButton=$('#add-topic');packButton.hidden=!category||!!query.trim();packButton.textContent=`Add ${pack.length} feeds in this ${subject?"list":"topic"}`;packButton.disabled=pack.every(f=>subscribed.has(f.url));
   const cards=$('#directory-cards');cards.replaceChildren();
   for(const f of matches.slice(0,directoryShown)){
     const card=el('article',undefined,'recommendation');card.dataset.feedId=f.id;
@@ -104,11 +111,33 @@ function renderDirectory(){
     const check=el('details',undefined,'recommendation-check');check.append(el('summary',`${f.verification.format} · checked ${new Date(f.verification.checked_at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`));check.append(el('p',`${f.verification.entry_count} entries were returned at verification. Latest dated entry: ${f.verification.latest_entry_at?new Date(f.verification.latest_entry_at).toLocaleDateString():'unknown'}. This is a past availability check, not a live news update.`));const feedLink=el('a','Feed XML ↗');feedLink.href=f.url;feedLink.target='_blank';feedLink.rel='noopener noreferrer';feedLink.referrerPolicy='no-referrer';check.append(feedLink);card.append(check);cards.append(card);
   }
 }
+function setupSubjects(){
+  const select=$('#directory-category');
+  for(const [label,items] of [['Community reading lists',directory.subjects],['CoolCode topics',directory.categories]]){
+    const group=el('optgroup');group.label=label;
+    for(const item of items){
+      const value=item.feeds?'community-'+item.id:item.id;
+      group.append(new Option(`${item.title} (${directoryMatches(directory,{category:value}).length})`,value));
+    }
+    select.append(group);
+  }
+  const initial=new URLSearchParams(location.search).get('subject');
+  if(directory.subjects.some(s=>s.id===initial))select.value='community-'+initial;
+  for(const item of directory.subjects){
+    const b=button(item.title,()=>{
+      select.value=select.value===b.value?'':b.value;
+      $('#directory-search').value='';
+      select.dispatchEvent(new Event('change'));
+    },'secondary');
+    b.value='community-'+item.id;b.setAttribute('aria-controls','directory-cards');
+    $('#subject-shortcuts').append(b);
+  }
+}
 $('#directory-toggle').addEventListener('click',()=>setDirectoryOpen($('#directory-content').hidden));
 for(const id of ['directory-category','directory-search'])$('#'+id).addEventListener(id==='directory-search'?'input':'change',()=>{directoryShown=12;renderDirectory();});
 $('#directory-more').addEventListener('click',()=>{directoryShown+=12;renderDirectory();});
 $('#add-topic').addEventListener('click',()=>{if(directory){const category=$('#directory-category').value;if(category)addRecommendations(directoryMatches(directory,{category}).map(f=>f.id));}});
-try{const r=await fetch('./data/feed-directory.json');if(!r.ok)throw new Error('Directory could not load.');directory=normalizeDirectory(await r.json());options($('#directory-category'),directory.categories.map(c=>[c.id,`${c.title} (${directory.feeds.filter(f=>f.category===c.id).length})`]),'All topics');renderDirectory();}catch(e){$('#directory-meta').textContent=`${e.message} You can still add your own feeds or import OPML below.`;$('#directory-content').hidden=true;$('#directory-toggle').disabled=true;}
+try{const r=await fetch('./data/feed-directory.json');if(!r.ok)throw new Error('Directory could not load.');directory=normalizeDirectory(await r.json());setupSubjects();renderDirectory();}catch(e){$('#directory-meta').textContent=`${e.message} You can still add your own feeds or import OPML below.`;$('#directory-content').hidden=true;$('#directory-toggle').disabled=true;}
 
 // An explicit directory link opens the weekly capture in this tab. No publisher is contacted.
 const smallWebSelection = new URLSearchParams(location.search).get('smallweb');
