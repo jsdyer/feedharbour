@@ -67,6 +67,6 @@
 - A recommendation must pass scripts/check_feeds.py through the production gateway with
   parsed nonempty RSS/Atom, not just return HTTP200. Commit docs/feed-validation.json and
   the honest check metadata. Never turn an unverified/failed feed into a successful record.
-- Browsing, individual subscriptions and topic packs do not fetch publishers or save
-  automatically. Preserve arbitrary URLs, OPML and local XML as independent entry points.
+- Browsing stays local. Adding subscriptions or topic packs loads only new feeds once.
+  Keep imports offline and saving explicit. Preserve arbitrary URLs, OPML and local XML as independent entry points.
 - Maintain the general topic directory manually. Schedule Small Web North separately and keep per-site last-good headlines and their capture dates on failure.

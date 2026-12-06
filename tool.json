@@ -1,7 +1,7 @@
 {
   "id": "feedharbour",
   "title": "Feed Harbour",
-  "description": "Discover RSS feeds by topic, read headlines together, and keep a private reading list.",
+  "description": "Add an RSS or Atom feed or a topic list to load headlines immediately. Read them together and keep a private reading list.",
   "category": "media",
   "tags": [
     "RSS",

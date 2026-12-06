@@ -21,6 +21,8 @@ function render(){
   $('#all-count').textContent=groups.length;$('#unread-count').textContent=groups.filter(i=>!i.read).length;$('#saved-count').textContent=groups.filter(i=>i.saved).length;
   $('#workspace-summary').textContent=`${workspace.feeds.length} ${workspace.feeds.length===1?'feed':'feeds'} · ${workspace.items.length} captured items · ${groups.filter(i=>!i.read).length} unread groups`;
   $('#refresh-all').disabled=refreshing||!workspace.feeds.some(f=>f.kind==='remote')||!config;
+  $('#add-feed button').disabled=!config||stopped;
+  $('#read-added').hidden=!workspace.feeds.length;
   $('#load').disabled=refreshing;$('#import-json').disabled=refreshing;$('#clear-read').disabled=refreshing;
   renderManager();renderItems();renderDirectory();
 }
@@ -46,9 +48,29 @@ function renderItems(){
     const actions=el('div',undefined,'item-actions');actions.append(button(item.read?'Mark unread':'Mark read',()=>{workspace=changeArticleState(workspace,item.ids,'read',!item.read);dirty();render();}));const save=button(item.saved?'★ Saved':'☆ Save for later',()=>{workspace=changeArticleState(workspace,item.ids,'saved',!item.saved);dirty();render();});save.setAttribute('aria-pressed',String(item.saved));actions.append(save);if(item.ids.length>1)actions.append(el('span',`${item.ids.length} feed copies grouped`,'muted'));if(!item.url)actions.append(el('span','No safe article link','muted'));card.append(actions);container.append(card);
   }
 }
+// One sequential queue also accepts subscriptions added during a slow fetch.
+const pending=[];
+function progress(text,error=false){
+  message(text,error);
+  $('#directory-status').textContent=text;
+  $('#directory-status').className=error?'error':'';
+  $('#read-added').hidden=!workspace.feeds.length;
+}
+function subscribe(feeds){
+  const existing=new Set(workspace.feeds.map(f=>f.id));
+  const result=addFeeds(workspace,feeds);
+  if(!result.added){progress('Already subscribed. Use Refresh to check again.');return;}
+  workspace=result.workspace;
+  dirty();
+  render();
+  refreshFeeds(workspace.feeds.filter(f=>!existing.has(f.id)).map(f=>f.id));
+}
 async function refreshFeeds(ids){
-  if(refreshing||!config)return;refreshing=true;stopped=false;controller=new AbortController();const token=generation;$('#stop').hidden=false;render();let good=0,bad=0,truncated=0;
-  try{for(const id of ids){if(stopped||token!==generation)break;const feed=workspace.feeds.find(f=>f.id===id&&f.kind==='remote');if(!feed)continue;message(`Fetching ${feed.title}… (${good+bad+1} of ${ids.length})`);
+  if(!config || stopped)return;
+  pending.push(...ids);
+  if(refreshing){progress('Added to the reading desk. '+pending.length+' waiting to load.');return;}
+  refreshing=true;stopped=false;controller=new AbortController();const token=generation;$('#stop').hidden=false;render();let good=0,bad=0,truncated=0;
+  try{while(pending.length){const id=pending.shift();if(stopped||token!==generation)break;const feed=workspace.feeds.find(f=>f.id===id&&f.kind==='remote');if(!feed)continue;progress(`Fetching ${feed.title}… (${good+bad+1} of ${good+bad+1+pending.length})`);
       try{
         const timeout=setTimeout(()=>controller.abort(),25000);let payload;
         try{payload=await requestFeed(feed.url,config,{signal:controller.signal});}finally{clearTimeout(timeout);}
@@ -56,17 +78,21 @@ async function refreshFeeds(ids){
       }catch(e){if(stopped)break;bad++;const current=workspace.feeds.find(f=>f.id===id);if(current)current.error=e.name==='AbortError'?'Request timed out. Last good items kept.':`${e.message} Last good items kept.`;if(controller.signal.aborted)controller=new AbortController();}
       render();
     }
-  }finally{refreshing=false;controller=null;$('#stop').hidden=true;render();message(`${stopped?'Stopped. ':''}${good} feeds refreshed; ${bad} failed.${truncated?` ${truncated} feed(s) limited to the first 300 entries.`:''} Last good items are retained.`,bad>0);}
+  }finally{
+    const interrupted=stopped;
+    pending.length=0;refreshing=false;stopped=false;controller=null;$('#stop').hidden=true;render();
+    progress(`${interrupted?'Stopped. Use Refresh to try again. ':''}${good} ${good===1?'feed':'feeds'} refreshed, ${bad} failed.${truncated?' Some feeds were limited to 300 entries.':''}${bad?' Open Manage feeds for details or retry. Last good items are retained.':''}`,bad>0);
+  }
 }
 function download(name,type,text){const url=URL.createObjectURL(new Blob([text],{type}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function withStatus(action){try{action();}catch(e){message(e.message,true);}}
 async function readFile(input,max,action){const file=input.files[0];if(!file)return;try{if(file.size>max)throw new Error(`File is too large; maximum ${max/1000000} MB.`);await action(await file.text(),file.name);}catch(e){message(`Import rejected: ${e.message} The current workspace was kept.`,true);}finally{input.value='';}}
 async function addExample(){try{const response=await fetch('./data/example.xml');if(!response.ok)throw new Error('Example could not load.');const capture=parseFeed(await response.text());const feed={id:'local:example',kind:'local',url:'',title:'Invented example',folder:'Example',fetchedAt:'',sourceUpdated:'',error:''};const result=addFeeds(workspace,[feed]);workspace=mergeCapture(result.workspace,feed.id,capture,new Date().toISOString());dirty();render();message('Invented local example added. These are demonstration headlines, not live news.');}catch(e){message(e.message,true);}}
 $('#manage-toggle').addEventListener('click',()=>manage($('#manage').hidden));$('#close-manage').addEventListener('click',()=>manage(false));$('#empty-add').addEventListener('click',()=>{manage();$('#feed-url').focus();});
-$('#add-feed').addEventListener('submit',e=>{e.preventDefault();withStatus(()=>{const f=makeFeed($('#feed-url').value,'',$('#feed-folder').value);const result=addFeeds(workspace,[f]);workspace=result.workspace;$('#feed-url').value='';dirty();render();message(result.added?'Feed added. Click Refresh to fetch its public content.':'This feed is already in your workspace.');});});
+$('#add-feed').addEventListener('submit',e=>{e.preventDefault();withStatus(()=>{const f=makeFeed($('#feed-url').value,'',$('#feed-folder').value);subscribe([f]);$('#feed-url').value='';});});
 $('#add-starters').addEventListener('click',()=>{setDirectoryOpen(true);$('#directory').scrollIntoView({behavior:'smooth',block:'start'});$('#directory-search').focus({preventScroll:true});});
 $('#refresh-all').addEventListener('click',()=>refreshFeeds(workspace.feeds.filter(f=>f.kind==='remote').map(f=>f.id)));
-$('#stop').addEventListener('click',()=>{stopped=true;controller?.abort();});
+$('#stop').addEventListener('click',()=>{stopped=true;render();controller?.abort();});
 for(const id of ['example','empty-example'])$('#'+id).addEventListener('click',addExample);
 for(const b of document.querySelectorAll('[data-state]'))b.addEventListener('click',()=>{filterState=b.dataset.state;shown=40;for(const other of document.querySelectorAll('[data-state]'))other.setAttribute('aria-pressed',String(other===b));renderItems();});
 for(const id of ['folder-filter','feed-filter','sort','dedupe'])$('#'+id).addEventListener('change',()=>{shown=40;render();});$('#search').addEventListener('input',()=>{shown=40;renderItems();});
@@ -85,7 +111,10 @@ render();
 try{const r=await fetch('./config.json');if(!r.ok)throw new Error('Configuration could not load.');const c=await r.json();if(!safeURL(c.gateway,'',true))throw new Error('Invalid configuration.');config=c;render();}catch(e){message(`${e.message} Local file imports and reading still work.`,true);}
 
 function setDirectoryOpen(open){$('#directory-content').hidden=!open;$('#directory-toggle').setAttribute('aria-expanded',String(open));$('#directory-toggle').textContent=open?'Hide directory':'Browse feed directory';}
-function addRecommendations(ids){try{const added=addFeeds(workspace,directorySubscriptions(directory,ids));workspace=added.workspace;dirty();render();const text=`${added.added} ${added.added===1?'feed':'feeds'} added; ${added.duplicates} already present. Choose Refresh public feeds when ready. Nothing was fetched or saved.`;$('#directory-status').textContent=text;$('#directory-status').className='';message(text);}catch(e){$('#directory-status').textContent=e.message;$('#directory-status').className='error';}}
+function addRecommendations(ids){
+  try{subscribe(directorySubscriptions(directory,ids));}
+  catch(e){progress(e.message,true);}
+}
 function renderDirectory(){
   if(!directory)return;
   const names=new Map(directory.categories.map(c=>[c.id,c.title])),category=$('#directory-category').value,query=$('#directory-search').value;
@@ -100,13 +129,13 @@ function renderDirectory(){
   $('#directory-meta').textContent=`${directory.feeds.length} checked feeds across ${directory.categories.length} topics and ${directory.subjects.length} community lists · Directory edited ${new Date(directory.reviewed_at).toLocaleDateString(undefined,{dateStyle:'medium'})}`;
   $('#directory-count').textContent=`${matches.length} ${matches.length===1?'recommendation':'recommendations'}${matches.length>directoryShown?` · showing ${directoryShown}`:''}`;
   $('#directory-more').hidden=matches.length<=directoryShown;$('#directory-empty').hidden=matches.length!==0;
-  const pack=directoryMatches(directory,{category});const packButton=$('#add-topic');packButton.hidden=!category||!!query.trim();packButton.textContent=`Add ${pack.length} feeds in this ${subject?"list":"topic"}`;packButton.disabled=pack.every(f=>subscribed.has(f.url));
+  const pack=directoryMatches(directory,{category});const packButton=$('#add-topic');packButton.hidden=!category||!!query.trim();packButton.textContent=`Add ${pack.length} feeds in this ${subject?"list":"topic"}`;packButton.disabled=!config||stopped||pack.every(f=>subscribed.has(f.url));
   const cards=$('#directory-cards');cards.replaceChildren();
   for(const f of matches.slice(0,directoryShown)){
     const card=el('article',undefined,'recommendation');card.dataset.feedId=f.id;
     card.append(el('p',names.get(f.category),'recommendation-topic'),el('h3',f.title),el('p',f.description,'recommendation-description'));
     const tags=el('p',f.tags.join(' · '),'recommendation-tags');card.append(tags);
-    const actions=el('div',undefined,'recommendation-actions');const added=subscribed.has(f.url);const add=button(added?'✓ Added':'+ Add feed',()=>addRecommendations([f.id]),'secondary');add.disabled=added;actions.append(add);
+    const actions=el('div',undefined,'recommendation-actions');const added=subscribed.has(f.url);const add=button(added?'✓ Added':'+ Add feed',()=>addRecommendations([f.id]),'secondary');add.disabled=added||!config||stopped;actions.append(add);
     const source=el('a','Publisher ↗');source.href=f.site;source.target='_blank';source.rel='noopener noreferrer';source.referrerPolicy='no-referrer';actions.append(source);card.append(actions);
     const check=el('details',undefined,'recommendation-check');check.append(el('summary',`${f.verification.format} · checked ${new Date(f.verification.checked_at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`));check.append(el('p',`${f.verification.entry_count} entries were returned at verification. Latest dated entry: ${f.verification.latest_entry_at?new Date(f.verification.latest_entry_at).toLocaleDateString():'unknown'}. This is a past availability check, not a live news update.`));const feedLink=el('a','Feed XML ↗');feedLink.href=f.url;feedLink.target='_blank';feedLink.rel='noopener noreferrer';feedLink.referrerPolicy='no-referrer';check.append(feedLink);card.append(check);cards.append(card);
   }

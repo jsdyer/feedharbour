@@ -69,7 +69,9 @@ def main():
                 first.get_by_role('button', name='+ Add feed', exact=True).click()
                 expect(first.get_by_role('button', name='✓ Added', exact=True)).to_be_disabled()
                 expect(page.locator('#workspace-summary')).to_contain_text('1 feed')
-                assert requests == [], 'Directory browsing/subscribing must not fetch publishers'
+                expect(page.locator('#status')).to_contain_text('1 feed refreshed, 0 failed')
+                assert len(requests)==1 and page.locator('#items article').count()>0
+                expect(page.locator('#read-added')).to_be_visible()
                 page.locator('#directory-category').select_option('projects')
                 project_count = sum(f['category'] == 'projects' for f in directory['feeds'])
                 expect(page.locator('#directory-cards article')).to_have_count(min(12, project_count))
@@ -77,7 +79,10 @@ def main():
                 subscribed_count = len({directory['feeds'][0]['id']} | {f['id'] for f in directory['feeds'] if f['category'] == 'projects'})
                 expect(page.locator('#workspace-summary')).to_contain_text(f'{subscribed_count} feeds')
                 expect(page.locator('#add-topic')).to_be_disabled()
-                assert requests == []
+                expect(page.locator('#status')).to_contain_text('0 failed',timeout=20000)
+                expect(page.locator('#refresh-all')).to_be_enabled()
+                assert len(requests)==len(set(requests))==subscribed_count
+                requests.clear()
                 page.locator('#directory-category').select_option('')
                 page.locator('#directory-search').fill('Nova Scotia')
                 expect(page.locator('#directory-count')).to_contain_text('recommendation')
@@ -108,7 +113,7 @@ def main():
                 expect(page.locator('#status')).to_contain_text('2 feeds added, 1 duplicates, 1 unsupported')
                 assert requests == []
                 page.locator('#refresh-all').click()
-                expect(page.locator('#status')).to_contain_text('2 feeds refreshed; 0 failed')
+                expect(page.locator('#status')).to_contain_text('2 feeds refreshed, 0 failed')
                 assert len(requests) == 2
                 assert page.locator('#items article').count() == 3
                 assert page.locator('img').count() == 0
@@ -149,14 +154,35 @@ def main():
                 page.locator('#feed-folder').fill('Arbitrary visitor feed')
                 page.locator('#add-feed button').click()
                 expect(page.locator('#workspace-summary')).to_contain_text('4 feeds')
-                assert len(requests) == before
+                expect(page.locator('#status')).to_contain_text('1 feed refreshed, 0 failed')
+                assert requests[before:]==['https://another.example.org/custom.xml']
+                page.locator('#feed-url').fill(requests[-1])
+                page.locator('#add-feed button').click()
+                expect(page.locator('#status')).to_contain_text('Already subscribed')
+                assert len(requests)==before+1
+                # Hold a slow request open while adding another feed. Both must load once.
+                page.evaluate('''() => {
+                    const original=window.fetch;
+                    window.fetch=async (...args)=>{
+                        if(String(args[0]).includes('slow.example.org'))
+                            await new Promise(resolve=>window.resumeFeed=resolve);
+                        return original(...args);
+                    };
+                }''')
+                for host in ['slow','queued']:
+                    page.locator('#feed-url').fill(f'https://{host}.example.org/feed.xml')
+                    page.locator('#add-feed button').click()
+                expect(page.locator('#status')).to_contain_text('waiting to load')
+                page.evaluate('window.resumeFeed()')
+                expect(page.locator('#status')).to_contain_text('2 feeds refreshed, 0 failed')
+                assert requests[before+1:]==['https://slow.example.org/feed.xml','https://queued.example.org/feed.xml']
                 page.locator('#load').click()
                 expect(page.locator('#workspace-summary')).to_contain_text('2 feeds')
                 page.locator('#import-json').set_input_files(backup)
                 expect(page.locator('#status')).to_contain_text('JSON workspace imported')
                 failing[0] = True
                 page.locator('#refresh-all').click()
-                expect(page.locator('#status')).to_contain_text('0 feeds refreshed; 2 failed')
+                expect(page.locator('#status')).to_contain_text('0 feeds refreshed, 2 failed')
                 assert page.locator('#items article').count() == 3
                 expect(page.locator('#feed-manager')).to_contain_text('Last good items kept')
                 malicious = Path(temporary) / 'malicious.xml'
