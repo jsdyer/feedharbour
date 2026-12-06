@@ -26,13 +26,21 @@ function render(){
   $('#load').disabled=refreshing;$('#import-json').disabled=refreshing;$('#clear-read').disabled=refreshing;
   renderManager();renderItems();renderDirectory();
 }
+function readFeed(id){
+  $('#folder-filter').value='';
+  $('#feed-filter').value=id;
+  $('#search').value='';
+  $('[data-state="all"]').click();
+  $('#headlines').focus();
+  $('#headlines').scrollIntoView({block:'start'});
+}
 function renderManager(){
   const node=$('#feed-manager');node.replaceChildren();
   for(const feed of workspace.feeds){
     const row=el('article',undefined,'feed-row');const info=el('div',undefined,'feed-info');info.append(el('strong',feed.title),el('small',feed.kind==='local'?'Local XML · no remote refresh':feed.url));
     const times=el('p',`${feed.kind==='local'?'Imported':'Last successful fetch'}: ${dateLabel(feed.fetchedAt)} · Publisher update: ${dateLabel(feed.sourceUpdated)}`,'feed-dates');info.append(times);if(feed.error)info.append(el('p',feed.error,'error'));row.append(info);
     const folder=el('label','Folder'),input=el('input');input.value=feed.folder;input.maxLength=80;input.setAttribute('aria-label',`Folder for ${feed.title}`);input.disabled=refreshing;input.addEventListener('change',()=>{feed.folder=input.value.trim();dirty();render();});folder.append(input);row.append(folder);
-    const actions=el('div',undefined,'actions');if(feed.kind==='remote'){const b=button('Refresh',()=>refreshFeeds([feed.id]),'secondary');b.disabled=refreshing;actions.append(b);}
+    const actions=el('div',undefined,'actions');actions.append(button('Read feed',()=>readFeed(feed.id),'secondary'));if(feed.kind==='remote'){const b=button('Refresh',()=>refreshFeeds([feed.id]),'secondary');b.disabled=refreshing;actions.append(b);}
     const remove=button('Remove',()=>{workspace={...workspace,feeds:workspace.feeds.filter(f=>f.id!==feed.id),items:workspace.items.filter(i=>i.feedId!==feed.id)};generation++;dirty();render();message('Feed and its captured items removed from this tab. A previously saved workspace is unchanged.');});remove.disabled=refreshing;actions.append(remove);row.append(actions);node.append(row);
   }
 }
@@ -115,6 +123,7 @@ function addRecommendations(ids){
   try{subscribe(directorySubscriptions(directory,ids));}
   catch(e){progress(e.message,true);}
 }
+let cardsKey='';
 function renderDirectory(){
   if(!directory)return;
   const names=new Map(directory.categories.map(c=>[c.id,c.title])),category=$('#directory-category').value,query=$('#directory-search').value;
@@ -130,14 +139,31 @@ function renderDirectory(){
   $('#directory-count').textContent=`${matches.length} ${matches.length===1?'recommendation':'recommendations'}${matches.length>directoryShown?` · showing ${directoryShown}`:''}`;
   $('#directory-more').hidden=matches.length<=directoryShown;$('#directory-empty').hidden=matches.length!==0;
   const pack=directoryMatches(directory,{category});const packButton=$('#add-topic');packButton.hidden=!category||!!query.trim();packButton.textContent=`Add ${pack.length} feeds in this ${subject?"list":"topic"}`;packButton.disabled=!config||stopped||pack.every(f=>subscribed.has(f.url));
-  const cards=$('#directory-cards');cards.replaceChildren();
-  for(const f of matches.slice(0,directoryShown)){
-    const card=el('article',undefined,'recommendation');card.dataset.feedId=f.id;
-    card.append(el('p',names.get(f.category),'recommendation-topic'),el('h3',f.title),el('p',f.description,'recommendation-description'));
-    const tags=el('p',f.tags.join(' · '),'recommendation-tags');card.append(tags);
-    const actions=el('div',undefined,'recommendation-actions');const added=subscribed.has(f.url);const add=button(added?'✓ Added':'+ Add feed',()=>addRecommendations([f.id]),'secondary');add.disabled=added||!config||stopped;actions.append(add);
-    const source=el('a','Publisher ↗');source.href=f.site;source.target='_blank';source.rel='noopener noreferrer';source.referrerPolicy='no-referrer';actions.append(source);card.append(actions);
-    const check=el('details',undefined,'recommendation-check');check.append(el('summary',`${f.verification.format} · checked ${new Date(f.verification.checked_at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`));check.append(el('p',`${f.verification.entry_count} entries were returned at verification. Latest dated entry: ${f.verification.latest_entry_at?new Date(f.verification.latest_entry_at).toLocaleDateString():'unknown'}. This is a past availability check, not a live news update.`));const feedLink=el('a','Feed XML ↗');feedLink.href=f.url;feedLink.target='_blank';feedLink.rel='noopener noreferrer';feedLink.referrerPolicy='no-referrer';check.append(feedLink);card.append(check);cards.append(card);
+  const cards=$('#directory-cards');
+  // Updating a subscription must preserve open source notes and keyboard focus.
+  const key=JSON.stringify([category,query,directoryShown]);
+  if(key!==cardsKey){
+    cardsKey=key;
+    cards.replaceChildren();
+    for(const f of matches.slice(0,directoryShown)){
+      const card=el('article',undefined,'recommendation');card.dataset.feedId=f.id;
+      card.append(el('p',names.get(f.category),'recommendation-topic'),el('h3',f.title),el('p',f.description,'recommendation-description'));
+      const tags=el('p',f.tags.join(' · '),'recommendation-tags');card.append(tags);
+      const actions=el('div',undefined,'recommendation-actions');const add=button('+ Add feed',()=>{
+        const feed=workspace.feeds.find(item=>item.url===f.url);
+        if(feed) readFeed(feed.id);
+        else addRecommendations([f.id]);
+      },'secondary');
+      add.dataset.url=f.url;actions.append(add);
+      const source=el('a','Publisher ↗');source.href=f.site;source.target='_blank';source.rel='noopener noreferrer';source.referrerPolicy='no-referrer';actions.append(source);card.append(actions);
+      const check=el('details',undefined,'recommendation-check');check.append(el('summary',`${f.verification.format} · checked ${new Date(f.verification.checked_at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`));check.append(el('p',`${f.verification.entry_count} entries were returned at verification. Latest dated entry: ${f.verification.latest_entry_at?new Date(f.verification.latest_entry_at).toLocaleDateString():'unknown'}. This is a past availability check, not a live news update.`));const feedLink=el('a','Feed XML ↗');feedLink.href=f.url;feedLink.target='_blank';feedLink.rel='noopener noreferrer';feedLink.referrerPolicy='no-referrer';check.append(feedLink);card.append(check);cards.append(card);
+    }
+  }
+  for(const b of cards.querySelectorAll('button[data-url]')){
+    const added=subscribed.has(b.dataset.url);
+    const label=added?'Read feed':'+ Add feed';
+    if(b.textContent!==label)b.textContent=label;
+    b.disabled=!added&&(!config||stopped);
   }
 }
 function setupSubjects(){

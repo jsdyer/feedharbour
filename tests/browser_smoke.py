@@ -66,12 +66,24 @@ def main():
                     page.locator('#directory-more').click()
                     expect(page.locator('#directory-cards article')).to_have_count(min(24, len(directory['feeds'])))
                 first = page.locator('#directory-cards article').first
+                first.locator('summary').click()
                 first.get_by_role('button', name='+ Add feed', exact=True).click()
-                expect(first.get_by_role('button', name='✓ Added', exact=True)).to_be_disabled()
+                read = first.get_by_role('button', name='Read feed', exact=True)
+                expect(read).to_be_enabled()
                 expect(page.locator('#workspace-summary')).to_contain_text('1 feed')
                 expect(page.locator('#status')).to_contain_text('1 feed refreshed, 0 failed')
                 assert len(requests)==1 and page.locator('#items article').count()>0
                 expect(page.locator('#read-added')).to_be_visible()
+                expect(first.locator('details')).to_have_attribute('open','')
+                expect(read).to_be_focused()
+                page.locator('#search').fill('unrelated search')
+                page.locator('[data-state="saved"]').click()
+                read.click()
+                expect(page.locator('#headlines')).to_be_focused()
+                expect(page.locator('#search')).to_have_value('')
+                assert page.locator('#feed-filter').input_value()
+                assert page.locator('#items article').count()>0
+                assert len(requests)==1
                 page.locator('#directory-category').select_option('projects')
                 project_count = sum(f['category'] == 'projects' for f in directory['feeds'])
                 expect(page.locator('#directory-cards article')).to_have_count(min(12, project_count))

@@ -75,7 +75,7 @@ The response URL is the final validated publisher URL and is used to resolve rel
 
 ## Feed directory and verification
 
-`web/data/feed-directory.json` contains the public recommendations and all nine existing CoolCode topic names. It is fetched locally on page load; no publisher is contacted to browse or search it. The page shows twelve recommendations initially, with **Show more**, a search box and a topic selector. Single-feed buttons show Added for existing subscriptions. Adding a topic pack is an explicit action, and only newly added feeds are fetched. There is no background polling. The directory can be hidden while reading.
+`web/data/feed-directory.json` contains the public recommendations and all nine existing CoolCode topic names. It is fetched locally on page load; no publisher is contacted to browse or search it. The page shows twelve recommendations initially, with **Show more**, a search box and a topic selector. Single-feed buttons change to Read feed after subscribing. This opens the source and clears older search, state and folder filters. Adding a topic pack is an explicit action, and only newly added feeds are fetched. There is no background polling. The directory can be hidden while reading.
 
 Community lists in the same file use the subject IDs and titles from the [Canadian community directory](https://coolcode.ca/directory/). Edit each ordered `feeds` array to mix relevant sources across the nine folder topics. Check the matching Channel Queue link and open `?subject=science` to preview a selection. Membership is editorial. Review dates on individual cards reflect the last successful check of that source. The directory edit date can be later. Keep earlier verification evidence intact when checking only additions.
 
