@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-08T13:22:03Z",
+  "checked_at": "2026-12-08T22:25:22Z",
   "captures": {
     "julia-evans": {
       "status": "ok",
-      "checked_at": "2026-12-08T13:22:03Z",
-      "last_success_at": "2026-12-08T13:22:03Z",
+      "checked_at": "2026-12-08T22:25:22Z",
+      "last_success_at": "2026-12-08T22:25:22Z",
       "items": [
         {
           "title": "Replacing the old battery on rechargeable bike lights",
@@ -66,8 +66,8 @@
     },
     "evan-prodromou": {
       "status": "ok",
-      "checked_at": "2026-12-08T13:22:03Z",
-      "last_success_at": "2026-12-08T13:22:03Z",
+      "checked_at": "2026-12-08T22:25:22Z",
+      "last_success_at": "2026-12-08T22:25:22Z",
       "items": [
         {
           "title": "Birthday Inventory 2026",
@@ -129,9 +129,16 @@
     },
     "michael-geist": {
       "status": "ok",
-      "checked_at": "2026-12-08T13:22:03Z",
-      "last_success_at": "2026-12-08T13:22:03Z",
+      "checked_at": "2026-12-08T22:25:22Z",
+      "last_success_at": "2026-12-08T22:25:22Z",
       "items": [
+        {
+          "title": "The Bill C-34 Censorship Question: How to Address Online Harms and Fix the Freedom of Expression Risks",
+          "url": "https://www.michaelgeist.ca/2026/12/the-bill-c-34-censorship-question-how-to-address-online-harms-and-fix-the-freedom-of-expression-risks/?utm_source=rss&utm_medium=rss&utm_campaign=the-bill-c-34-censorship-question-how-to-address-online-harms-and-fix-the-freedom-of-expression-risks",
+          "uid": "https://www.michaelgeist.ca/?p=22652",
+          "published": "2026-12-08T13:55:34Z",
+          "updated": ""
+        },
         {
           "title": "The Law Bytes Podcast, Episode 285: Keldon Bester Makes Sense of the Quebecor Bid for Telus and Canadian Competition Law",
           "url": "https://www.michaelgeist.ca/2026/12/the-law-bytes-podcast-episode-285-keldon-bester-makes-sense-of-the-quebecor-bid-for-telus-and-canadian-competition-law/?utm_source=rss&utm_medium=rss&utm_campaign=the-law-bytes-podcast-episode-285-keldon-bester-makes-sense-of-the-quebecor-bid-for-telus-and-canadian-competition-law",
@@ -180,21 +187,28 @@
           "uid": "https://www.michaelgeist.ca/?p=22618",
           "published": "2026-11-30T13:46:18Z",
           "updated": ""
-        },
-        {
-          "title": "Doubling Down on Metadata: Senate Committee Completes Bill C-22 Review With Limited Changes to Lawful Access",
-          "url": "https://www.michaelgeist.ca/2026/11/doubling-down-on-metadata-senate-committee-completes-bill-c-22-review-with-limited-changes-to-lawful-access/?utm_source=rss&utm_medium=rss&utm_campaign=doubling-down-on-metadata-senate-committee-completes-bill-c-22-review-with-limited-changes-to-lawful-access",
-          "uid": "https://www.michaelgeist.ca/?p=22610",
-          "published": "2026-11-26T14:54:12Z",
-          "updated": ""
         }
       ]
     },
     "miss604": {
       "status": "ok",
-      "checked_at": "2026-12-08T13:22:03Z",
-      "last_success_at": "2026-12-08T13:22:03Z",
+      "checked_at": "2026-12-08T22:25:22Z",
+      "last_success_at": "2026-12-08T22:25:22Z",
       "items": [
+        {
+          "title": "Christmas Wish Breakfast Toy Drive at the Pan Pacific",
+          "url": "https://miss604.com/2026/12/christmas-wish-breakfast-toy-drive-at-the-pan-pacific/",
+          "uid": "https://miss604.com/?p=217653",
+          "published": "2026-12-08T15:40:48Z",
+          "updated": ""
+        },
+        {
+          "title": "CPKC Holiday Train Stops Near Vancouver",
+          "url": "https://miss604.com/2026/12/cpkc-holiday-train-stops-near-vancouver/",
+          "uid": "https://miss604.com/?p=217529",
+          "published": "2026-12-08T15:09:34Z",
+          "updated": ""
+        },
         {
           "title": "SkyTrain Shut Down Due to Incident",
           "url": "https://miss604.com/2026/12/skytrain-seabus-closed-due-to-incident/",
@@ -203,24 +217,10 @@
           "updated": ""
         },
         {
-          "title": "CPKC Holiday Train Stops Near Vancouver",
-          "url": "https://miss604.com/2026/12/cpkc-holiday-train-stops-near-vancouver/",
-          "uid": "https://miss604.com/?p=217529",
-          "published": "2026-12-07T19:09:34Z",
-          "updated": ""
-        },
-        {
           "title": "Holiday Treats and Menus Around Vancouver",
           "url": "https://miss604.com/2026/12/holiday-treats-and-menus-around-vancouver/",
           "uid": "https://miss604.com/?p=217701",
           "published": "2026-12-07T18:58:44Z",
-          "updated": ""
-        },
-        {
-          "title": "Christmas Wish Breakfast Toy Drive at the Pan Pacific",
-          "url": "https://miss604.com/2026/12/christmas-wish-breakfast-toy-drive-at-the-pan-pacific/",
-          "uid": "https://miss604.com/?p=217653",
-          "published": "2026-12-07T15:40:48Z",
           "updated": ""
         },
         {
@@ -255,8 +255,8 @@
     },
     "hans-on-the-bike": {
       "status": "ok",
-      "checked_at": "2026-12-08T13:22:03Z",
-      "last_success_at": "2026-12-08T13:22:03Z",
+      "checked_at": "2026-12-08T22:25:22Z",
+      "last_success_at": "2026-12-08T22:25:22Z",
       "items": [
         {
           "title": "Does anyone actually bike on Merivale Road?",
@@ -318,9 +318,16 @@
     },
     "the-tyee": {
       "status": "ok",
-      "checked_at": "2026-12-08T13:22:03Z",
-      "last_success_at": "2026-12-08T13:22:03Z",
+      "checked_at": "2026-12-08T22:25:22Z",
+      "last_success_at": "2026-12-08T22:25:22Z",
       "items": [
+        {
+          "title": "Complaints Watchdog Blasts RCMP’s Wet’suwet’en and Fairy Creek Response",
+          "url": "https://thetyee.ca/News/2026/12/08/Complaints-Watchdog-Blasts-RCMP-Wetsuweten-Fairy-Creek-Response/",
+          "uid": "https://thetyee.ca/News/2026/12/08/Complaints-Watchdog-Blasts-RCMP-Wetsuweten-Fairy-Creek-Response/",
+          "published": "2026-12-08T20:17:00Z",
+          "updated": ""
+        },
         {
           "title": "Why the NDP Failed to Meet Its Poverty Reduction Goals",
           "url": "https://thetyee.ca/News/2026/12/08/Why-NDP-Failed-Poverty-Reduction-Goals/",
@@ -368,13 +375,6 @@
           "url": "https://thetyee.ca/Presents/2026/12/07/CONTEST-Cirkus-Cirkor-Knitting-Peace/",
           "uid": "https://thetyee.ca/Presents/2026/12/07/CONTEST-Cirkus-Cirkor-Knitting-Peace/",
           "published": "2026-12-07T08:30:00Z",
-          "updated": ""
-        },
-        {
-          "title": "How Far Right Is BC Conservative Margareta Dovgal?",
-          "url": "https://thetyee.ca/News/2026/12/07/How-Far-Right-BC-Conservative-Margareta-Dovgal/",
-          "uid": "https://thetyee.ca/News/2026/12/07/How-Far-Right-BC-Conservative-Margareta-Dovgal/",
-          "published": "2026-12-07T08:20:00Z",
           "updated": ""
         }
       ]
