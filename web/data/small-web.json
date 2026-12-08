@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-02T09:02:26Z",
+  "checked_at": "2026-12-08T13:22:03Z",
   "captures": {
     "julia-evans": {
       "status": "ok",
-      "checked_at": "2026-12-02T09:02:26Z",
-      "last_success_at": "2026-12-02T09:02:26Z",
+      "checked_at": "2026-12-08T13:22:03Z",
+      "last_success_at": "2026-12-08T13:22:03Z",
       "items": [
         {
           "title": "Replacing the old battery on rechargeable bike lights",
@@ -66,8 +66,8 @@
     },
     "evan-prodromou": {
       "status": "ok",
-      "checked_at": "2026-12-02T09:02:26Z",
-      "last_success_at": "2026-12-02T09:02:26Z",
+      "checked_at": "2026-12-08T13:22:03Z",
+      "last_success_at": "2026-12-08T13:22:03Z",
       "items": [
         {
           "title": "Birthday Inventory 2026",
@@ -129,9 +129,44 @@
     },
     "michael-geist": {
       "status": "ok",
-      "checked_at": "2026-12-02T09:02:26Z",
-      "last_success_at": "2026-12-02T09:02:26Z",
+      "checked_at": "2026-12-08T13:22:03Z",
+      "last_success_at": "2026-12-08T13:22:03Z",
       "items": [
+        {
+          "title": "The Law Bytes Podcast, Episode 285: Keldon Bester Makes Sense of the Quebecor Bid for Telus and Canadian Competition Law",
+          "url": "https://www.michaelgeist.ca/2026/12/the-law-bytes-podcast-episode-285-keldon-bester-makes-sense-of-the-quebecor-bid-for-telus-and-canadian-competition-law/?utm_source=rss&utm_medium=rss&utm_campaign=the-law-bytes-podcast-episode-285-keldon-bester-makes-sense-of-the-quebecor-bid-for-telus-and-canadian-competition-law",
+          "uid": "https://www.michaelgeist.ca/?p=22648",
+          "published": "2026-12-07T13:00:34Z",
+          "updated": ""
+        },
+        {
+          "title": "Removing the Guardrails: Government Rejects Necessary and Proportionate Standard for Bill C-22 Metadata Retention",
+          "url": "https://www.michaelgeist.ca/2026/12/removing-the-guardrails-government-rejects-necessary-and-proportionate-standard-for-bill-c-22-metadata-retention/?utm_source=rss&utm_medium=rss&utm_campaign=removing-the-guardrails-government-rejects-necessary-and-proportionate-standard-for-bill-c-22-metadata-retention",
+          "uid": "https://www.michaelgeist.ca/?p=22639",
+          "published": "2026-12-05T14:52:53Z",
+          "updated": ""
+        },
+        {
+          "title": "“I Obviously Believe It Can”: Senate Passes Bill C-22 After Rejecting an Encryption Safeguard as Both Unnecessary and Harmful to Lawful Access",
+          "url": "https://www.michaelgeist.ca/2026/12/i-obviously-believe-it-can-senate-passes-bill-c-22-after-rejecting-an-encryption-safeguard-as-both-unnecessary-and-harmful-to-lawful-access/?utm_source=rss&utm_medium=rss&utm_campaign=i-obviously-believe-it-can-senate-passes-bill-c-22-after-rejecting-an-encryption-safeguard-as-both-unnecessary-and-harmful-to-lawful-access",
+          "uid": "https://www.michaelgeist.ca/?p=22635",
+          "published": "2026-12-04T13:46:25Z",
+          "updated": ""
+        },
+        {
+          "title": "The Bill C-22 Metadata Debate: Why Canadians Deserve Better Than Phone Book Analogies and a Senator Who Rejects His Own Compromise",
+          "url": "https://www.michaelgeist.ca/2026/12/the-bill-c-22-metadata-debate-why-canadians-deserve-better-than-phone-book-analogies-and-a-senator-who-rejects-his-own-compromise/?utm_source=rss&utm_medium=rss&utm_campaign=the-bill-c-22-metadata-debate-why-canadians-deserve-better-than-phone-book-analogies-and-a-senator-who-rejects-his-own-compromise",
+          "uid": "https://www.michaelgeist.ca/?p=22629",
+          "published": "2026-12-03T14:56:36Z",
+          "updated": ""
+        },
+        {
+          "title": "Fixing the Safe Social Media Act: My Appearance Before the Canadian Heritage Committee on Bill C-34",
+          "url": "https://www.michaelgeist.ca/2026/12/fixing-the-safe-social-media-act-my-appearance-before-the-canadian-heritage-committee-on-bill-c-34/?utm_source=rss&utm_medium=rss&utm_campaign=fixing-the-safe-social-media-act-my-appearance-before-the-canadian-heritage-committee-on-bill-c-34",
+          "uid": "https://www.michaelgeist.ca/?p=22625",
+          "published": "2026-12-02T12:45:56Z",
+          "updated": ""
+        },
         {
           "title": "The Three Branches of Digital Sovereignty: Why the Government’s New Definition of Sovereign AI Compute Falls Short on Data Sovereignty",
           "url": "https://www.michaelgeist.ca/2026/12/the-three-branches-of-digital-sovereignty-why-the-governments-new-definition-of-sovereign-ai-compute-falls-short-on-data-sovereignty/?utm_source=rss&utm_medium=rss&utm_campaign=the-three-branches-of-digital-sovereignty-why-the-governments-new-definition-of-sovereign-ai-compute-falls-short-on-data-sovereignty",
@@ -152,112 +187,84 @@
           "uid": "https://www.michaelgeist.ca/?p=22610",
           "published": "2026-11-26T14:54:12Z",
           "updated": ""
-        },
-        {
-          "title": "The Bill C-22 Surveillance Map: Public Safety Wants Providers to Keep Location Data They Don’t Collect or Retain Today",
-          "url": "https://www.michaelgeist.ca/2026/11/the-bill-c-22-surveillance-map-public-safety-wants-providers-to-keep-location-data-they-dont-collect-or-retain-today/?utm_source=rss&utm_medium=rss&utm_campaign=the-bill-c-22-surveillance-map-public-safety-wants-providers-to-keep-location-data-they-dont-collect-or-retain-today",
-          "uid": "https://www.michaelgeist.ca/?p=22600",
-          "published": "2026-11-25T16:33:37Z",
-          "updated": ""
-        },
-        {
-          "title": "Dropped Call: Unpacking the Government’s Apparent Reversal on a Fourth Wireless Carrier Policy",
-          "url": "https://www.michaelgeist.ca/2026/11/dropped-call-unpacking-the-governments-apparent-reversal-on-a-fourth-wireless-carrier-policy/?utm_source=rss&utm_medium=rss&utm_campaign=dropped-call-unpacking-the-governments-apparent-reversal-on-a-fourth-wireless-carrier-policy",
-          "uid": "https://www.michaelgeist.ca/?p=22592",
-          "published": "2026-11-25T13:00:00Z",
-          "updated": ""
-        },
-        {
-          "title": "No Compromise: Senate Heads to Clause-by-Clause on Bill C-22 After Police Reject a Necessary and Proportionate Standard",
-          "url": "https://www.michaelgeist.ca/2026/11/no-compromise-senate-heads-to-clause-by-clause-on-bill-c-22-after-police-reject-a-necessary-and-proportionate-standard/?utm_source=rss&utm_medium=rss&utm_campaign=no-compromise-senate-heads-to-clause-by-clause-on-bill-c-22-after-police-reject-a-necessary-and-proportionate-standard",
-          "uid": "https://www.michaelgeist.ca/?p=22583",
-          "published": "2026-11-24T12:11:25Z",
-          "updated": ""
-        },
-        {
-          "title": "The Law Bytes Podcast, Episode 284: Lawful Access Comes to the Senate – My Appearance on Bill C-22 Before the Senate National Security Committee",
-          "url": "https://www.michaelgeist.ca/2026/11/the-law-bytes-podcast-episode-284-lawful-access-comes-to-the-senate-my-appearance-on-bill-c-22-before-the-senate-national-security-committee/?utm_source=rss&utm_medium=rss&utm_campaign=the-law-bytes-podcast-episode-284-lawful-access-comes-to-the-senate-my-appearance-on-bill-c-22-before-the-senate-national-security-committee",
-          "uid": "https://www.michaelgeist.ca/?p=22578",
-          "published": "2026-11-23T13:00:05Z",
-          "updated": ""
-        },
-        {
-          "title": "Apples to Orange: Why Europe Doesn’t Make the Case for a Three-Player Wireless Market in Canada",
-          "url": "https://www.michaelgeist.ca/2026/11/apples-to-orange-why-europe-doesnt-make-the-case-for-a-three-player-wireless-market-in-canada/?utm_source=rss&utm_medium=rss&utm_campaign=apples-to-orange-why-europe-doesnt-make-the-case-for-a-three-player-wireless-market-in-canada",
-          "uid": "https://www.michaelgeist.ca/?p=22569",
-          "published": "2026-11-20T13:05:53Z",
-          "updated": ""
         }
       ]
     },
     "miss604": {
       "status": "ok",
-      "checked_at": "2026-12-02T09:02:26Z",
-      "last_success_at": "2026-12-02T09:02:26Z",
+      "checked_at": "2026-12-08T13:22:03Z",
+      "last_success_at": "2026-12-08T13:22:03Z",
       "items": [
+        {
+          "title": "SkyTrain Shut Down Due to Incident",
+          "url": "https://miss604.com/2026/12/skytrain-seabus-closed-due-to-incident/",
+          "uid": "https://miss604.com/?p=217750",
+          "published": "2026-12-07T23:28:13Z",
+          "updated": ""
+        },
+        {
+          "title": "CPKC Holiday Train Stops Near Vancouver",
+          "url": "https://miss604.com/2026/12/cpkc-holiday-train-stops-near-vancouver/",
+          "uid": "https://miss604.com/?p=217529",
+          "published": "2026-12-07T19:09:34Z",
+          "updated": ""
+        },
+        {
+          "title": "Holiday Treats and Menus Around Vancouver",
+          "url": "https://miss604.com/2026/12/holiday-treats-and-menus-around-vancouver/",
+          "uid": "https://miss604.com/?p=217701",
+          "published": "2026-12-07T18:58:44Z",
+          "updated": ""
+        },
+        {
+          "title": "Christmas Wish Breakfast Toy Drive at the Pan Pacific",
+          "url": "https://miss604.com/2026/12/christmas-wish-breakfast-toy-drive-at-the-pan-pacific/",
+          "uid": "https://miss604.com/?p=217653",
+          "published": "2026-12-07T15:40:48Z",
+          "updated": ""
+        },
+        {
+          "title": "Whitecaps Host Western Conference Final",
+          "url": "https://miss604.com/2026/12/whitecaps-host-western-conference-final/",
+          "uid": "https://miss604.com/?p=217686",
+          "published": "2026-12-07T03:41:52Z",
+          "updated": ""
+        },
+        {
+          "title": "Whitecaps Thomas Müller Voices SkyTrain Announcements",
+          "url": "https://miss604.com/2026/12/whitecaps-thomas-muller-voices-skytrain-announcements/",
+          "uid": "https://miss604.com/?p=217680",
+          "published": "2026-12-04T20:37:53Z",
+          "updated": ""
+        },
+        {
+          "title": "Things to do in Vancouver This Weekend Events December 4-6",
+          "url": "https://miss604.com/2026/12/things-to-do-in-vancouver-this-weekend-events-december-4-6/",
+          "uid": "https://miss604.com/?p=217668",
+          "published": "2026-12-04T15:00:41Z",
+          "updated": ""
+        },
         {
           "title": "Fleurs de Villes JOYEUX",
           "url": "https://miss604.com/2026/12/fleurs-de-villes-joyeux/",
           "uid": "https://miss604.com/?p=217611",
           "published": "2026-12-01T15:00:00Z",
           "updated": ""
-        },
-        {
-          "title": "Vancouver Whitecaps Host Western Conference Semifinal",
-          "url": "https://miss604.com/2026/11/vancouver-whitecaps-host-western-conference-semifinal/",
-          "uid": "https://miss604.com/?p=217635",
-          "published": "2026-11-30T20:06:46Z",
-          "updated": ""
-        },
-        {
-          "title": "Free Holiday Events in Vancouver & The Valley 2026",
-          "url": "https://miss604.com/2026/11/free-holiday-events-in-vancouver-the-valley-2026/",
-          "uid": "https://miss604.com/?p=216485",
-          "published": "2026-11-30T20:00:00Z",
-          "updated": ""
-        },
-        {
-          "title": "Robson Square Ice Rink is Open for 2026-2027",
-          "url": "https://miss604.com/2026/11/robson-square-ice-rink-is-open-for-2026-2027/",
-          "uid": "https://miss604.com/?p=217614",
-          "published": "2026-11-30T18:35:54Z",
-          "updated": ""
-        },
-        {
-          "title": "Tickets for Hamilton in Vancouver 2027",
-          "url": "https://miss604.com/2026/11/tickets-for-hamilton-in-vancouver-2027/",
-          "uid": "https://miss604.com/?p=217622",
-          "published": "2026-11-30T18:30:20Z",
-          "updated": ""
-        },
-        {
-          "title": "Events in Vancouver December 2026",
-          "url": "https://miss604.com/2026/11/events-in-vancouver-december-2026/",
-          "uid": "https://miss604.com/?p=217316",
-          "published": "2026-11-29T21:56:55Z",
-          "updated": ""
-        },
-        {
-          "title": "Adopt-a-Family, Holiday Hamper Programs in Vancouver",
-          "url": "https://miss604.com/2026/11/adopt-a-family-holiday-hamper-programs-in-vancouver/",
-          "uid": "https://miss604.com/?p=216490",
-          "published": "2026-11-28T16:00:00Z",
-          "updated": ""
-        },
-        {
-          "title": "British Columbia to Host 2029 Grey Cup",
-          "url": "https://miss604.com/2026/11/british-columbia-to-host-2029-grey-cup/",
-          "uid": "https://miss604.com/?p=217543",
-          "published": "2026-11-26T17:44:36Z",
-          "updated": ""
         }
       ]
     },
     "hans-on-the-bike": {
       "status": "ok",
-      "checked_at": "2026-12-02T09:02:26Z",
-      "last_success_at": "2026-12-02T09:02:26Z",
+      "checked_at": "2026-12-08T13:22:03Z",
+      "last_success_at": "2026-12-08T13:22:03Z",
       "items": [
+        {
+          "title": "Does anyone actually bike on Merivale Road?",
+          "url": "https://hansonthebike.com/2026/12/05/does-anyone-bike-on-merivale-road/",
+          "uid": "https://hansonthebike.com/?p=27450",
+          "published": "2026-12-05T10:30:00Z",
+          "updated": ""
+        },
         {
           "title": "Ottawa Cycling Magazine – November 2026",
           "url": "https://hansonthebike.com/2026/11/25/ottawa-cycling-magazine-november-2026/",
@@ -306,75 +313,68 @@
           "uid": "https://hansonthebike.com/?p=26859",
           "published": "2026-09-14T09:30:00Z",
           "updated": ""
-        },
-        {
-          "title": "NCC Bike Night in Ottawa 2026 Edition",
-          "url": "https://hansonthebike.com/2026/09/11/ncc-bike-night-in-ottawa-2026-edition/",
-          "uid": "https://hansonthebike.com/?p=26825",
-          "published": "2026-09-11T09:30:00Z",
-          "updated": ""
         }
       ]
     },
     "the-tyee": {
       "status": "ok",
-      "checked_at": "2026-12-02T09:02:26Z",
-      "last_success_at": "2026-12-02T09:02:26Z",
+      "checked_at": "2026-12-08T13:22:03Z",
+      "last_success_at": "2026-12-08T13:22:03Z",
       "items": [
         {
-          "title": "BC Shouldn’t Pit Harm Reduction Against Treatment, Doctor Says",
-          "url": "https://thetyee.ca/News/2026/12/02/BC-Harm-Reduction-Treatment/",
-          "uid": "https://thetyee.ca/News/2026/12/02/BC-Harm-Reduction-Treatment/",
-          "published": "2026-12-02T08:40:00Z",
+          "title": "Why the NDP Failed to Meet Its Poverty Reduction Goals",
+          "url": "https://thetyee.ca/News/2026/12/08/Why-NDP-Failed-Poverty-Reduction-Goals/",
+          "uid": "https://thetyee.ca/News/2026/12/08/Why-NDP-Failed-Poverty-Reduction-Goals/",
+          "published": "2026-12-08T08:40:00Z",
           "updated": ""
         },
         {
-          "title": "Wrap Up Your Holiday Shopping with These Eight Books",
-          "url": "https://thetyee.ca/Presents/2026/12/02/Wrap-Up-Holiday-Shopping-Eight-Books/",
-          "uid": "https://thetyee.ca/Presents/2026/12/02/Wrap-Up-Holiday-Shopping-Eight-Books/",
-          "published": "2026-12-02T08:30:00Z",
+          "title": "Vancouver Writers Fest’s 2026 Digital Festival",
+          "url": "https://thetyee.ca/Presents/2026/12/08/Vancouver-Writers-Fest-Digital-Festival/",
+          "uid": "https://thetyee.ca/Presents/2026/12/08/Vancouver-Writers-Fest-Digital-Festival/",
+          "published": "2026-12-08T08:30:00Z",
           "updated": ""
         },
         {
-          "title": "Antibiotics Are Losing Their Effectiveness. Meet Four Experts Fighting Back",
-          "url": "https://thetyee.ca/News/2026/12/02/Antibiotics-Losing-Effectiveness-Experts/",
-          "uid": "https://thetyee.ca/News/2026/12/02/Antibiotics-Losing-Effectiveness-Experts/",
-          "published": "2026-12-02T08:20:00Z",
+          "title": "The Kids Are Not All Right, Study Finds",
+          "url": "https://thetyee.ca/News/2026/12/08/Kids-Not-All-Right-Study-Finds/",
+          "uid": "https://thetyee.ca/News/2026/12/08/Kids-Not-All-Right-Study-Finds/",
+          "published": "2026-12-08T08:20:00Z",
           "updated": ""
         },
         {
-          "title": "Local Bottle Depots Battling Encorp Warn of Fallout",
-          "url": "https://thetyee.ca/News/2026/12/02/Local-Bottle-Depots-Battling-Encorp/",
-          "uid": "https://thetyee.ca/News/2026/12/02/Local-Bottle-Depots-Battling-Encorp/",
-          "published": "2026-12-02T08:10:00Z",
+          "title": "I Staked Out a Racist Group’s Gathering. Here’s What I Learned",
+          "url": "https://thetyee.ca/Analysis/2026/12/08/I-Staked-Out-Racist-Group-Gathering/",
+          "uid": "https://thetyee.ca/Analysis/2026/12/08/I-Staked-Out-Racist-Group-Gathering/",
+          "published": "2026-12-08T08:10:00Z",
           "updated": ""
         },
         {
-          "title": "What Happens If the Conservatives Reverse Residential Zoning Changes?",
-          "url": "https://thetyee.ca/News/2026/12/01/Will-Conservatives-Reverse-Residential-Zoning-Changes/",
-          "uid": "https://thetyee.ca/News/2026/12/01/Will-Conservatives-Reverse-Residential-Zoning-Changes/",
-          "published": "2026-12-01T20:02:00Z",
+          "title": "Please Advise! Should I Be Worried About Jensen Huang’s Weirdness?",
+          "url": "https://thetyee.ca/Opinion/2026/12/07/Please-Advise-Jensen-Huang-Senate-Testimony-Weirdness/",
+          "uid": "https://thetyee.ca/Opinion/2026/12/07/Please-Advise-Jensen-Huang-Senate-Testimony-Weirdness/",
+          "published": "2026-12-07T19:20:00Z",
           "updated": ""
         },
         {
-          "title": "Disability Activism at the Museum of Vancouver",
-          "url": "https://thetyee.ca/Presents/2026/12/01/Disability-Activism-Museum-of-Vancouver/",
-          "uid": "https://thetyee.ca/Presents/2026/12/01/Disability-Activism-Museum-of-Vancouver/",
-          "published": "2026-12-01T08:30:00Z",
+          "title": "Suddenly, So Much Hangs in the Balance",
+          "url": "https://thetyee.ca/Tyeenews/2026/12/07/Suddenly-So-Much-Hangs-Balance/",
+          "uid": "https://thetyee.ca/Tyeenews/2026/12/07/Suddenly-So-Much-Hangs-Balance/",
+          "published": "2026-12-07T08:40:00Z",
           "updated": ""
         },
         {
-          "title": "Please Advise! Is Kraft Dinner Political Poison?",
-          "url": "https://thetyee.ca/Opinion/2026/12/01/Please-Advise-Is-Kraft-Dinner-Political-Poison/",
-          "uid": "https://thetyee.ca/Opinion/2026/12/01/Please-Advise-Is-Kraft-Dinner-Political-Poison/",
-          "published": "2026-12-01T08:30:00Z",
+          "title": "CONTEST: Experience Cirkus Cirkör’s ‘Knitting Peace’",
+          "url": "https://thetyee.ca/Presents/2026/12/07/CONTEST-Cirkus-Cirkor-Knitting-Peace/",
+          "uid": "https://thetyee.ca/Presents/2026/12/07/CONTEST-Cirkus-Cirkor-Knitting-Peace/",
+          "published": "2026-12-07T08:30:00Z",
           "updated": ""
         },
         {
-          "title": "What Our Housing Crisis Numbers Do Not Measure",
-          "url": "https://thetyee.ca/Analysis/2026/12/01/What-Our-Housing-Crisis-Numbers-Do-Not-Measure/",
-          "uid": "https://thetyee.ca/Analysis/2026/12/01/What-Our-Housing-Crisis-Numbers-Do-Not-Measure/",
-          "published": "2026-12-01T08:20:00Z",
+          "title": "How Far Right Is BC Conservative Margareta Dovgal?",
+          "url": "https://thetyee.ca/News/2026/12/07/How-Far-Right-BC-Conservative-Margareta-Dovgal/",
+          "uid": "https://thetyee.ca/News/2026/12/07/How-Far-Right-BC-Conservative-Margareta-Dovgal/",
+          "published": "2026-12-07T08:20:00Z",
           "updated": ""
         }
       ]
