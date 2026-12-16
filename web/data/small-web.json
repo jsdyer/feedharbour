@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-15T13:22:51Z",
+  "checked_at": "2026-12-16T05:02:57Z",
   "captures": {
     "julia-evans": {
       "status": "ok",
-      "checked_at": "2026-12-15T13:22:51Z",
-      "last_success_at": "2026-12-15T13:22:51Z",
+      "checked_at": "2026-12-16T05:02:57Z",
+      "last_success_at": "2026-12-16T05:02:57Z",
       "items": [
         {
           "title": "Replacing the old battery on rechargeable bike lights",
@@ -66,8 +66,8 @@
     },
     "evan-prodromou": {
       "status": "ok",
-      "checked_at": "2026-12-15T13:22:51Z",
-      "last_success_at": "2026-12-15T13:22:51Z",
+      "checked_at": "2026-12-16T05:02:57Z",
+      "last_success_at": "2026-12-16T05:02:57Z",
       "items": [
         {
           "title": "Birthday Inventory 2026",
@@ -129,9 +129,16 @@
     },
     "michael-geist": {
       "status": "ok",
-      "checked_at": "2026-12-15T13:22:51Z",
-      "last_success_at": "2026-12-15T13:22:51Z",
+      "checked_at": "2026-12-16T05:02:57Z",
+      "last_success_at": "2026-12-16T05:02:57Z",
       "items": [
+        {
+          "title": "Lawful Access Clears Parliament: How the Government Ignored Critics, Misled Senators and Left the Fight Over Bill C-22 to the Courts",
+          "url": "https://www.michaelgeist.ca/2026/12/lawful-access-clears-parliament-how-the-government-ignored-critics-misled-senators-and-left-the-fight-over-bill-c-22-to-the-courts/?utm_source=rss&utm_medium=rss&utm_campaign=lawful-access-clears-parliament-how-the-government-ignored-critics-misled-senators-and-left-the-fight-over-bill-c-22-to-the-courts",
+          "uid": "https://www.michaelgeist.ca/?p=22680",
+          "published": "2026-12-15T13:51:18Z",
+          "updated": ""
+        },
         {
           "title": "The Law Bytes Podcast, Episode 286: Free Speech, Hate Speech, and Social Media Bans – My Appearance on Bill C-34 Before the Canadian Heritage Committee",
           "url": "https://www.michaelgeist.ca/2026/12/the-law-bytes-podcast-episode-286-free-speech-hate-speech-and-social-media-bans-my-appearance-on-bill-c-34-before-the-canadian-heritage-committee/?utm_source=rss&utm_medium=rss&utm_campaign=the-law-bytes-podcast-episode-286-free-speech-hate-speech-and-social-media-bans-my-appearance-on-bill-c-34-before-the-canadian-heritage-committee",
@@ -180,21 +187,21 @@
           "uid": "https://www.michaelgeist.ca/?p=22639",
           "published": "2026-12-05T14:52:53Z",
           "updated": ""
-        },
-        {
-          "title": "“I Obviously Believe It Can”: Senate Passes Bill C-22 After Rejecting an Encryption Safeguard as Both Unnecessary and Harmful to Lawful Access",
-          "url": "https://www.michaelgeist.ca/2026/12/i-obviously-believe-it-can-senate-passes-bill-c-22-after-rejecting-an-encryption-safeguard-as-both-unnecessary-and-harmful-to-lawful-access/?utm_source=rss&utm_medium=rss&utm_campaign=i-obviously-believe-it-can-senate-passes-bill-c-22-after-rejecting-an-encryption-safeguard-as-both-unnecessary-and-harmful-to-lawful-access",
-          "uid": "https://www.michaelgeist.ca/?p=22635",
-          "published": "2026-12-04T13:46:25Z",
-          "updated": ""
         }
       ]
     },
     "miss604": {
       "status": "ok",
-      "checked_at": "2026-12-15T13:22:51Z",
-      "last_success_at": "2026-12-15T13:22:51Z",
+      "checked_at": "2026-12-16T05:02:57Z",
+      "last_success_at": "2026-12-16T05:02:57Z",
       "items": [
+        {
+          "title": "A Gift of Hope at Covenant House",
+          "url": "https://miss604.com/2026/12/a-gift-of-hope-at-covenant-house/",
+          "uid": "https://miss604.com/?p=218092",
+          "published": "2026-12-15T23:54:05Z",
+          "updated": ""
+        },
         {
           "title": "Winter Solstice Lantern Festival in Vancouver",
           "url": "https://miss604.com/2026/12/winter-solstice-lantern-festival-in-vancouver-2026/",
@@ -243,20 +250,13 @@
           "uid": "https://miss604.com/?p=217798",
           "published": "2026-12-08T23:39:07Z",
           "updated": ""
-        },
-        {
-          "title": "Christmas Wish Breakfast Toy Drive at the Pan Pacific",
-          "url": "https://miss604.com/2026/12/christmas-wish-breakfast-toy-drive-at-the-pan-pacific/",
-          "uid": "https://miss604.com/?p=217653",
-          "published": "2026-12-08T15:40:48Z",
-          "updated": ""
         }
       ]
     },
     "hans-on-the-bike": {
       "status": "ok",
-      "checked_at": "2026-12-15T13:22:51Z",
-      "last_success_at": "2026-12-15T13:22:51Z",
+      "checked_at": "2026-12-16T05:02:57Z",
+      "last_success_at": "2026-12-16T05:02:57Z",
       "items": [
         {
           "title": "Does anyone actually bike on Merivale Road?",
@@ -318,9 +318,37 @@
     },
     "the-tyee": {
       "status": "ok",
-      "checked_at": "2026-12-15T13:22:51Z",
-      "last_success_at": "2026-12-15T13:22:51Z",
+      "checked_at": "2026-12-16T05:02:57Z",
+      "last_success_at": "2026-12-16T05:02:57Z",
       "items": [
+        {
+          "title": "How a Chaotic Arrest at a Busy Tim Hortons Turned Deadly",
+          "url": "https://thetyee.ca/News/2026/12/16/How-Chaotic-Arrest-Turned-Deadly/",
+          "uid": "https://thetyee.ca/News/2026/12/16/How-Chaotic-Arrest-Turned-Deadly/",
+          "published": "2026-12-16T08:40:00Z",
+          "updated": ""
+        },
+        {
+          "title": "BC Trees Are Being Chipped and Burned in Japan",
+          "url": "https://thetyee.ca/News/2026/12/16/BC-Trees-Chipped-Burned-Japan/",
+          "uid": "https://thetyee.ca/News/2026/12/16/BC-Trees-Chipped-Burned-Japan/",
+          "published": "2026-12-16T08:10:00Z",
+          "updated": ""
+        },
+        {
+          "title": "EllisDon Faces Court Challenge over Crane Safety",
+          "url": "https://thetyee.ca/News/2026/12/16/EllisDon-Court-Challenge-Crane-Safety/",
+          "uid": "https://thetyee.ca/News/2026/12/16/EllisDon-Court-Challenge-Crane-Safety/",
+          "published": "2026-12-16T08:10:00Z",
+          "updated": ""
+        },
+        {
+          "title": "A New Drug Has Overtaken Fentanyl in Toxic Drug Deaths",
+          "url": "https://thetyee.ca/News/2026/12/15/New-Drug-Overtakes-Fentanyl-Toxic-Drug-Deaths/",
+          "uid": "https://thetyee.ca/News/2026/12/15/New-Drug-Overtakes-Fentanyl-Toxic-Drug-Deaths/",
+          "published": "2026-12-15T20:17:00Z",
+          "updated": ""
+        },
         {
           "title": "Yes, Carney Predicts Climate Catastrophe",
           "url": "https://thetyee.ca/Analysis/2026/12/15/Carney-Predicts-Climate-Catastrophe/",
@@ -347,34 +375,6 @@
           "url": "https://thetyee.ca/Opinion/2026/12/14/Please-Advise-Will-Canadian-Spies-Be-Licensed-to-Kill/",
           "uid": "https://thetyee.ca/Opinion/2026/12/14/Please-Advise-Will-Canadian-Spies-Be-Licensed-to-Kill/",
           "published": "2026-12-14T20:30:00Z",
-          "updated": ""
-        },
-        {
-          "title": "Smith Takes Aim at the Homeless with ‘Boots on the Ground’",
-          "url": "https://thetyee.ca/Opinion/2026/12/14/Smith-Takes-Aim-Homeless/",
-          "uid": "https://thetyee.ca/Opinion/2026/12/14/Smith-Takes-Aim-Homeless/",
-          "published": "2026-12-14T08:40:00Z",
-          "updated": ""
-        },
-        {
-          "title": "The Conservatives’ Short-Lived Online Culture Warrior Hire",
-          "url": "https://thetyee.ca/Opinion/2026/12/14/Conservatives-Hired-Online-Culture-Warrior/",
-          "uid": "https://thetyee.ca/Opinion/2026/12/14/Conservatives-Hired-Online-Culture-Warrior/",
-          "published": "2026-12-14T08:30:00Z",
-          "updated": ""
-        },
-        {
-          "title": "BCFed to Support Workers’ Pro-Palestine Action",
-          "url": "https://thetyee.ca/News/2026/12/14/BCFed-Support-Workers-Pro-Palestine-Action/",
-          "uid": "https://thetyee.ca/News/2026/12/14/BCFed-Support-Workers-Pro-Palestine-Action/",
-          "published": "2026-12-14T08:20:00Z",
-          "updated": ""
-        },
-        {
-          "title": "The One Thing Needed to Improve Downtown Vancouver for Everyone",
-          "url": "https://thetyee.ca/News/2026/12/14/One-Thing-Needed-Improve-Downtown-Vancouver/",
-          "uid": "https://thetyee.ca/News/2026/12/14/One-Thing-Needed-Improve-Downtown-Vancouver/",
-          "published": "2026-12-14T08:10:00Z",
           "updated": ""
         }
       ]
