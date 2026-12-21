@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from xml.etree import ElementTree as ET
 import json
 import os
 import shutil
@@ -53,6 +54,25 @@ def main():
                 directory = json.loads((ROOT / 'web/data/feed-directory.json').read_text())
                 expect(page.locator('#directory-cards article')).to_have_count(min(12, len(directory['feeds'])))
                 expect(page.locator('#directory-meta')).to_contain_text(f"{len(directory['feeds'])} checked feeds")
+                # Select across filters, export OPML and leave the subscription queue untouched.
+                picks = directory['feeds'][:2]
+                for feed in picks:
+                    page.locator('#directory-search').fill(feed['title'])
+                    page.locator(f'[data-pick="{feed["id"]}"]').check()
+                page.locator('#review-picks').click()
+                expect(page.locator('#directory-cards input:checked')).to_have_count(2)
+                with page.expect_download() as dl:
+                    page.locator('#download-picks').click()
+                listed = ET.parse(dl.value.path()).findall('.//outline[@xmlUrl]')
+                assert {el.get('xmlUrl') for el in listed} == {feed['url'] for feed in picks}
+                expect(page.locator('#workspace-summary')).to_contain_text('0 feeds')
+                assert requests == []
+                assert page.evaluate("localStorage.getItem('coolcode:feedharbour:workspace')") is None
+                page.locator('#directory-cards input:checked').first.click()
+                expect(page.locator('#picked-count')).to_have_text('1 selected')
+                page.locator('#clear-picks').click()
+                expect(page.locator('#pick-actions')).to_be_hidden()
+                page.locator('#clear-search').click()
                 subject = directory['subjects'][0]
                 shortcut = page.locator('#subject-shortcuts button').first
                 shortcut.click()
@@ -132,7 +152,11 @@ def main():
                 assert page.locator('#items a[href^="javascript:"]').count() == 0
                 ocean = page.locator('#items article').filter(has_text='Ocean discovery')
                 expect(ocean).to_contain_text('2 feed copies grouped')
+                page.locator('#compact').click()
+                expect(ocean.locator('.item-summary')).to_be_hidden()
                 ocean.get_by_role('button', name='Mark read', exact=True).click()
+                page.locator('#compact').click()
+                expect(ocean.locator('.item-summary')).to_be_visible()
                 ocean.get_by_role('button', name='☆ Save for later', exact=True).click()
                 page.locator('#search').fill('telescope sky')
                 assert page.locator('#items article').count() == 1

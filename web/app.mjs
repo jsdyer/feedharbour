@@ -4,6 +4,8 @@ import { normalizeDirectory, directoryMatches, directorySubscriptions } from './
 import { requestFeed } from './request.mjs';
 const $=s=>document.querySelector(s),storageKey='coolcode:feedharbour:workspace';
 let directory=null,directoryShown=12;
+const picks = new Set();
+let reviewing = false;
 let workspace=emptyWorkspace(),config=null,filterState='all',shown=40,refreshing=false,controller=null,stopped=false,generation=0;
 function el(tag,text,className){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;}
 function button(text,action,className='quiet'){const b=el('button',text,className);b.type='button';b.addEventListener('click',action);return b;}
@@ -18,6 +20,7 @@ function render(){
   options($('#folder-filter'),[...new Set(workspace.feeds.map(f=>f.folder).filter(Boolean))].sort().map(f=>[f,f]),'All folders');
   options($('#feed-filter'),workspace.feeds.map(f=>[f.id,f.title]),'All feeds');
   const groups=articleGroups(workspace,{dedupe:$('#dedupe').checked});
+  $('#desk-count').textContent=groups.length ? String(groups.length) : '';
   $('#all-count').textContent=groups.length;$('#unread-count').textContent=groups.filter(i=>!i.read).length;$('#saved-count').textContent=groups.filter(i=>i.saved).length;
   $('#workspace-summary').textContent=`${workspace.feeds.length} ${workspace.feeds.length===1?'feed':'feeds'} · ${workspace.items.length} captured items · ${groups.filter(i=>!i.read).length} unread groups`;
   $('#refresh-all').disabled=refreshing||!workspace.feeds.some(f=>f.kind==='remote')||!config;
@@ -96,6 +99,16 @@ function download(name,type,text){const url=URL.createObjectURL(new Blob([text],
 function withStatus(action){try{action();}catch(e){message(e.message,true);}}
 async function readFile(input,max,action){const file=input.files[0];if(!file)return;try{if(file.size>max)throw new Error(`File is too large; maximum ${max/1000000} MB.`);await action(await file.text(),file.name);}catch(e){message(`Import rejected: ${e.message} The current workspace was kept.`,true);}finally{input.value='';}}
 async function addExample(){try{const response=await fetch('./data/example.xml');if(!response.ok)throw new Error('Example could not load.');const capture=parseFeed(await response.text());const feed={id:'local:example',kind:'local',url:'',title:'Invented example',folder:'Example',fetchedAt:'',sourceUpdated:'',error:''};const result=addFeeds(workspace,[feed]);workspace=mergeCapture(result.workspace,feed.id,capture,new Date().toISOString());dirty();render();message('Invented local example added. These are demonstration headlines, not live news.');}catch(e){message(e.message,true);}}
+$('#find-link').addEventListener('click',()=>setDirectoryOpen(true));
+$('#quick-add').addEventListener('click',()=>{
+  manage();
+  $('#feed-url').focus({preventScroll:true});
+  $('#reading').scrollIntoView({block:'start'});
+});
+$('#compact').addEventListener('click',()=>{
+  const compact=$('#items').classList.toggle('compact');
+  $('#compact').setAttribute('aria-pressed',String(compact));
+});
 $('#manage-toggle').addEventListener('click',()=>manage($('#manage').hidden));$('#close-manage').addEventListener('click',()=>manage(false));$('#empty-add').addEventListener('click',()=>{manage();$('#feed-url').focus();});
 $('#add-feed').addEventListener('submit',e=>{e.preventDefault();withStatus(()=>{const f=makeFeed($('#feed-url').value,'',$('#feed-folder').value);subscribe([f]);$('#feed-url').value='';});});
 $('#add-starters').addEventListener('click',()=>{setDirectoryOpen(true);$('#directory').scrollIntoView({behavior:'smooth',block:'start'});$('#directory-search').focus({preventScroll:true});});
@@ -123,6 +136,48 @@ function addRecommendations(ids){
   try{subscribe(directorySubscriptions(directory,ids));}
   catch(e){progress(e.message,true);}
 }
+// Picks are transient directory IDs, independent from reading and subscription state.
+function updatePicks(){
+  $('#pick-actions').hidden = !picks.size;
+  $('#picked-count').textContent = picks.size + ' selected' +
+    (picks.size === LIMITS.feeds ? ' · list full' : '');
+  $('#review-picks').textContent = reviewing ? 'Back to results' : 'Review';
+  $('#review-picks').setAttribute('aria-pressed',String(reviewing));
+  for(const input of document.querySelectorAll('#directory-cards input[data-pick]')){
+    input.checked = picks.has(input.dataset.pick);
+    input.disabled = !input.checked && picks.size >= LIMITS.feeds;
+  }
+}
+function togglePick(id, checked){
+  if(checked && picks.size < LIMITS.feeds) picks.add(id);
+  else picks.delete(id);
+  if(!reviewing){ updatePicks(); return; }
+  if(!picks.size) reviewing=false;
+  renderDirectory();
+  (picks.size ? $('#review-picks') : $('#directory-search')).focus();
+}
+$('#review-picks').addEventListener('click',()=>{
+  reviewing=!reviewing;
+  renderDirectory();
+  $('.directory-results').scrollIntoView({block:'start'});
+});
+$('#clear-picks').addEventListener('click',()=>{
+  picks.clear();
+  reviewing=false;
+  renderDirectory();
+  $('#directory-search').focus();
+});
+$('#download-picks').addEventListener('click',()=>{
+  if(!directory || !picks.size) return;
+  const feeds=directorySubscriptions(directory,[...picks]);
+  download('feedharbour-selection.opml','application/xml',exportOPML({feeds}));
+});
+$('#clear-search').addEventListener('click',()=>{
+  $('#directory-search').value='';
+  $('#directory-category').value='';
+  $('#directory-search').dispatchEvent(new Event('input'));
+  $('#directory-search').focus();
+});
 let cardsKey='';
 function renderDirectory(){
   if(!directory)return;
@@ -134,20 +189,31 @@ function renderDirectory(){
     $('#community-link').href='https://coolcode.ca/directory/#'+subject.id;
     $('#channel-link').href='https://coolcode.ca/channelqueue/?subject='+subject.id;
   }
-  const matches=directoryMatches(directory,{category,query}),subscribed=new Set(workspace.feeds.filter(f=>f.kind==='remote').map(f=>f.url));
+  $('#clear-search').hidden = reviewing || (!category && !query);
+  const matches=reviewing ? directory.feeds.filter(f=>picks.has(f.id)) : directoryMatches(directory,{category,query});
+  const subscribed=new Set(workspace.feeds.filter(f=>f.kind==='remote').map(f=>f.url));
   $('#directory-meta').textContent=`${directory.feeds.length} checked feeds across ${directory.categories.length} topics and ${directory.subjects.length} community lists · Directory edited ${new Date(directory.reviewed_at).toLocaleDateString(undefined,{dateStyle:'medium'})}`;
-  $('#directory-count').textContent=`${matches.length} ${matches.length===1?'recommendation':'recommendations'}${matches.length>directoryShown?` · showing ${directoryShown}`:''}`;
-  $('#directory-more').hidden=matches.length<=directoryShown;$('#directory-empty').hidden=matches.length!==0;
-  const pack=directoryMatches(directory,{category});const packButton=$('#add-topic');packButton.hidden=!category||!!query.trim();packButton.textContent=`Add ${pack.length} feeds in this ${subject?"list":"topic"}`;packButton.disabled=!config||stopped||pack.every(f=>subscribed.has(f.url));
+  $('#directory-count').textContent=reviewing ? 'Your feed list' : `${matches.length} ${matches.length===1?'recommendation':'recommendations'}${matches.length>directoryShown?` · showing ${directoryShown}`:''}`;
+  $('#directory-more').hidden=reviewing||matches.length<=directoryShown;$('#directory-empty').hidden=matches.length!==0;
+  const pack=directoryMatches(directory,{category});const packButton=$('#add-topic');packButton.hidden=reviewing||!category||!!query.trim();packButton.textContent=`Add ${pack.length} feeds in this ${subject?"list":"topic"}`;packButton.disabled=!config||stopped||pack.every(f=>subscribed.has(f.url));
   const cards=$('#directory-cards');
   // Updating a subscription must preserve open source notes and keyboard focus.
-  const key=JSON.stringify([category,query,directoryShown]);
+  const key=JSON.stringify([category,query,directoryShown,reviewing?[...picks]:null]);
   if(key!==cardsKey){
     cardsKey=key;
     cards.replaceChildren();
-    for(const f of matches.slice(0,directoryShown)){
+    for(const f of (reviewing ? matches : matches.slice(0,directoryShown))){
       const card=el('article',undefined,'recommendation');card.dataset.feedId=f.id;
-      card.append(el('p',names.get(f.category),'recommendation-topic'),el('h3',f.title),el('p',f.description,'recommendation-description'));
+      const pick=el('label',undefined,'pick');
+      const box=el('input');
+      box.type='checkbox';
+      box.dataset.pick=f.id;
+      box.setAttribute('aria-label','Select '+f.title+' for OPML export');
+      box.addEventListener('change',()=>togglePick(f.id,box.checked));
+      pick.append(box,'Select');
+      const line=el('div',undefined,'card-top');
+      line.append(el('p',names.get(f.category),'recommendation-topic'),pick);
+      card.append(line,el('h3',f.title),el('p',f.description,'recommendation-description'));
       const tags=el('p',f.tags.join(' · '),'recommendation-tags');card.append(tags);
       const actions=el('div',undefined,'recommendation-actions');const add=button('+ Add feed',()=>{
         const feed=workspace.feeds.find(item=>item.url===f.url);
@@ -155,10 +221,11 @@ function renderDirectory(){
         else addRecommendations([f.id]);
       },'secondary');
       add.dataset.url=f.url;actions.append(add);
-      const source=el('a','Publisher ↗');source.href=f.site;source.target='_blank';source.rel='noopener noreferrer';source.referrerPolicy='no-referrer';actions.append(source);card.append(actions);
-      const check=el('details',undefined,'recommendation-check');check.append(el('summary',`${f.verification.format} · checked ${new Date(f.verification.checked_at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`));check.append(el('p',`${f.verification.entry_count} entries were returned at verification. Latest dated entry: ${f.verification.latest_entry_at?new Date(f.verification.latest_entry_at).toLocaleDateString():'unknown'}. This is a past availability check, not a live news update.`));const feedLink=el('a','Feed XML ↗');feedLink.href=f.url;feedLink.target='_blank';feedLink.rel='noopener noreferrer';feedLink.referrerPolicy='no-referrer';check.append(feedLink);card.append(check);cards.append(card);
+      const source=el('a','Publisher');source.href=f.site;source.target='_blank';source.rel='noopener noreferrer';source.referrerPolicy='no-referrer';actions.append(source);card.append(actions);
+      const check=el('details',undefined,'recommendation-check');check.append(el('summary',`${f.verification.format} · checked ${new Date(f.verification.checked_at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}`));check.append(el('p',`${f.verification.entry_count} entries were returned at verification. Latest dated entry: ${f.verification.latest_entry_at?new Date(f.verification.latest_entry_at).toLocaleDateString():'unknown'}. This is a past availability check, not a live news update.`));const feedLink=el('a','Feed XML');feedLink.href=f.url;feedLink.target='_blank';feedLink.rel='noopener noreferrer';feedLink.referrerPolicy='no-referrer';check.append(feedLink);card.append(check);cards.append(card);
     }
   }
+  updatePicks();
   for(const b of cards.querySelectorAll('button[data-url]')){
     const added=subscribed.has(b.dataset.url);
     const label=added?'Read feed':'+ Add feed';
@@ -189,7 +256,7 @@ function setupSubjects(){
   }
 }
 $('#directory-toggle').addEventListener('click',()=>setDirectoryOpen($('#directory-content').hidden));
-for(const id of ['directory-category','directory-search'])$('#'+id).addEventListener(id==='directory-search'?'input':'change',()=>{directoryShown=12;renderDirectory();});
+for(const id of ['directory-category','directory-search'])$('#'+id).addEventListener(id==='directory-search'?'input':'change',()=>{reviewing=false;directoryShown=12;renderDirectory();});
 $('#directory-more').addEventListener('click',()=>{directoryShown+=12;renderDirectory();});
 $('#add-topic').addEventListener('click',()=>{if(directory){const category=$('#directory-category').value;if(category)addRecommendations(directoryMatches(directory,{category}).map(f=>f.id));}});
 try{const r=await fetch('./data/feed-directory.json');if(!r.ok)throw new Error('Directory could not load.');directory=normalizeDirectory(await r.json());setupSubjects();renderDirectory();}catch(e){$('#directory-meta').textContent=`${e.message} You can still add your own feeds or import OPML below.`;$('#directory-content').hidden=true;$('#directory-toggle').disabled=true;}
