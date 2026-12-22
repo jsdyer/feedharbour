@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-22T13:23:31Z",
+  "checked_at": "2026-12-22T17:58:31Z",
   "captures": {
     "julia-evans": {
       "status": "ok",
-      "checked_at": "2026-12-22T13:23:31Z",
-      "last_success_at": "2026-12-22T13:23:31Z",
+      "checked_at": "2026-12-22T17:58:31Z",
+      "last_success_at": "2026-12-22T17:58:31Z",
       "items": [
         {
           "title": "Replacing the old battery on rechargeable bike lights",
@@ -66,8 +66,8 @@
     },
     "evan-prodromou": {
       "status": "ok",
-      "checked_at": "2026-12-22T13:23:31Z",
-      "last_success_at": "2026-12-22T13:23:31Z",
+      "checked_at": "2026-12-22T17:58:31Z",
+      "last_success_at": "2026-12-22T17:58:31Z",
       "items": [
         {
           "title": "Birthday Inventory 2026",
@@ -129,8 +129,8 @@
     },
     "michael-geist": {
       "status": "ok",
-      "checked_at": "2026-12-22T13:23:31Z",
-      "last_success_at": "2026-12-22T13:23:31Z",
+      "checked_at": "2026-12-22T17:58:31Z",
+      "last_success_at": "2026-12-22T17:58:31Z",
       "items": [
         {
           "title": "Expanded Website Blocking and Age Verification for the Internet: How One-Sided Hearings Could Make Bill S-209 Worse and Expand Bill C-34",
@@ -191,15 +191,50 @@
       ]
     },
     "miss604": {
-      "status": "unavailable",
-      "checked_at": "2026-12-22T13:23:31Z",
-      "last_success_at": "2026-12-16T05:02:57Z",
+      "status": "ok",
+      "checked_at": "2026-12-22T17:58:31Z",
+      "last_success_at": "2026-12-22T17:58:31Z",
       "items": [
+        {
+          "title": "Vancouver Whitecaps Are Champions – MLS Cup Parade Saturday",
+          "url": "https://miss604.com/2026/12/vancouver-whitecaps-win-mls-cup-parade-saturday/",
+          "uid": "https://miss604.com/?p=218165",
+          "published": "2026-12-19T06:27:48Z",
+          "updated": ""
+        },
+        {
+          "title": "Things to do in Vancouver This Weekend Events Dec 18-20",
+          "url": "https://miss604.com/2026/12/things-to-do-in-vancouver-this-weekend-events-dec-18-20/",
+          "uid": "https://miss604.com/?p=218146",
+          "published": "2026-12-17T18:17:58Z",
+          "updated": ""
+        },
+        {
+          "title": "Where to Watch MLS Cup in Vancouver",
+          "url": "https://miss604.com/2026/12/watch-mls-cup-in-vancouver/",
+          "uid": "https://miss604.com/?p=218127",
+          "published": "2026-12-17T17:30:50Z",
+          "updated": ""
+        },
         {
           "title": "A Gift of Hope at Covenant House",
           "url": "https://miss604.com/2026/12/a-gift-of-hope-at-covenant-house/",
           "uid": "https://miss604.com/?p=218092",
           "published": "2026-12-15T23:54:05Z",
+          "updated": ""
+        },
+        {
+          "title": "Holiday Turkey-To-Go From Vancouver Restaurants",
+          "url": "https://miss604.com/2026/12/holiday-turkey-to-go-from-vancouver-restaurants/",
+          "uid": "https://miss604.com/?p=217798",
+          "published": "2026-12-15T23:39:07Z",
+          "updated": ""
+        },
+        {
+          "title": "CPKC Holiday Train Stops Near Vancouver",
+          "url": "https://miss604.com/2026/12/cpkc-holiday-train-stops-near-vancouver/",
+          "uid": "https://miss604.com/?p=217529",
+          "published": "2026-12-15T15:09:34Z",
           "updated": ""
         },
         {
@@ -215,48 +250,13 @@
           "uid": "https://miss604.com/?p=217892",
           "published": "2026-12-14T17:42:31Z",
           "updated": ""
-        },
-        {
-          "title": "Vancouver Whitecaps Host MLS Cup Final",
-          "url": "https://miss604.com/2026/12/vancouver-whitecaps-host-mls-cup-final/",
-          "uid": "https://miss604.com/?p=218009",
-          "published": "2026-12-13T05:49:58Z",
-          "updated": ""
-        },
-        {
-          "title": "Whitecaps Supporters March to the Match",
-          "url": "https://miss604.com/2026/12/whitecaps-supporters-march-to-the-match/",
-          "uid": "https://miss604.com/?p=217890",
-          "published": "2026-12-12T15:00:37Z",
-          "updated": ""
-        },
-        {
-          "title": "Things to do in Vancouver This Weekend Events December 11-13",
-          "url": "https://miss604.com/2026/12/things-to-do-in-vancouver-this-weekend-events-december-11-13/",
-          "uid": "https://miss604.com/?p=217984",
-          "published": "2026-12-10T16:16:02Z",
-          "updated": ""
-        },
-        {
-          "title": "Ferris Wheel in Downtown Vancouver for the Holidays",
-          "url": "https://miss604.com/2026/12/ferris-wheel-in-downtown-vancouver-for-the-holidays/",
-          "uid": "https://miss604.com/?p=217964",
-          "published": "2026-12-09T22:07:31Z",
-          "updated": ""
-        },
-        {
-          "title": "Holiday Turkey-To-Go From Vancouver Restaurants",
-          "url": "https://miss604.com/2026/12/holiday-turkey-to-go-from-vancouver-restaurants/",
-          "uid": "https://miss604.com/?p=217798",
-          "published": "2026-12-08T23:39:07Z",
-          "updated": ""
         }
       ]
     },
     "hans-on-the-bike": {
       "status": "ok",
-      "checked_at": "2026-12-22T13:23:31Z",
-      "last_success_at": "2026-12-22T13:23:31Z",
+      "checked_at": "2026-12-22T17:58:31Z",
+      "last_success_at": "2026-12-22T17:58:31Z",
       "items": [
         {
           "title": "Does anyone actually bike on Merivale Road?",
@@ -318,8 +318,8 @@
     },
     "the-tyee": {
       "status": "ok",
-      "checked_at": "2026-12-22T13:23:31Z",
-      "last_success_at": "2026-12-22T13:23:31Z",
+      "checked_at": "2026-12-22T17:58:31Z",
+      "last_success_at": "2026-12-22T17:58:31Z",
       "items": [
         {
           "title": "Grab a Plate! It’s The Tyee’s Winter Kitchen",
