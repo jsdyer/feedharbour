@@ -51,6 +51,24 @@ def main():
                 expect(page.locator('#empty')).to_be_visible()
                 assert requests == []
                 assert page.evaluate("localStorage.getItem('coolcode:feedharbour:workspace')") is None
+                page.locator('#globe summary').click()
+                assert not requests
+                public = '<rss><channel><item><title>Example</title><link>https://www.theglobeandmail.com/canada/example/</link><description>Halifax</description><encoded>Body excluded</encoded></item><item><title>Other</title><link>https://example.org/</link></item></channel></rss>'
+                def preview(route):
+                    route.fulfill(json={'fetched_at':'2026-12-22T12:00:00Z','data':{'url':page.locator('#globe-source').get_attribute('href'),'xml':public}},headers={'Access-Control-Allow-Origin':'*'})
+                pattern='**/api/feedharbour/feed?**'
+                page.route(pattern,preview)
+                page.locator('#globe-load').click()
+                expect(page.locator('#globe-list li')).to_have_count(1)
+                expect(page.locator('#globe-list')).not_to_contain_text('Body excluded')
+                expect(page.locator('#all-count')).to_have_text('0')
+                page.locator('#globe-filter').fill('missing')
+                expect(page.locator('#globe-list li')).to_have_count(0)
+                page.locator('#globe-filter').fill('Halifax')
+                expect(page.locator('#globe-list li')).to_have_count(1)
+                page.locator('#globe summary').click()
+                expect(page.locator('#globe-list li')).to_have_count(0)
+                page.unroute(pattern,preview)
                 directory = json.loads((ROOT / 'web/data/feed-directory.json').read_text())
                 expect(page.locator('#directory-cards article')).to_have_count(min(12, len(directory['feeds'])))
                 expect(page.locator('#directory-meta')).to_contain_text(f"{len(directory['feeds'])} checked feeds")

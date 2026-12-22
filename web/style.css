@@ -137,3 +137,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 @media(max-height:460px) {
   #picks:has(#pick-actions:not([hidden])) { position:static }
 }
+#globe{margin:1rem 0;border-top:3px solid #ad3b24;background:#fffcf4;scroll-margin:1rem}
+#globe summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;font-weight:650}
+#globe summary strong{font:700 1.32rem Georgia,serif;letter-spacing:-.03em}
+#globe summary:after{margin-left:auto;content:'Open +';color:#145359;font-size:.88rem}
+#globe[open] summary:after{content:'Close −'}
+#globe p{max-width:75ch;font-size:.93rem}
+#globe-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));padding:0;gap:1.25rem}
+#globe-list li{border-top:1px solid #c3cbbb;padding-top:.8rem;overflow-wrap:anywhere}
+#globe-list a{font:700 1.25rem/1.24 Georgia,serif;color:var(--ink);text-decoration-thickness:1px}
+#globe-list p{margin:.55rem 0 0}
+#globe-search{display:block;margin-top:1rem;max-width:38rem}
+#globe-search[hidden],#globe-more[hidden]{display:none}
+#globe-filter{width:100%;display:block;margin-top:.3rem}
+#globe-list:empty{display:none}

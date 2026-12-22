@@ -40,3 +40,20 @@ export function parseOPML(xml){
   function visit(node,path,depth){if(depth>30)throw new Error('OPML folders are nested too deeply.');for(const o of children(node,'outline')){if(++outlines>3000)throw new Error('OPML contains too many outlines.');const url=o.getAttribute('xmlUrl');const title=plainText(o.getAttribute('title')||o.getAttribute('text')||'',160);if(url){try{feeds.push(makeFeed(feedURL(url),title,path.join(' / ').slice(0,80)));}catch{skipped.push(title||'Unnamed feed');}}else visit(o,title?[...path,title]:path,depth+1);}}
   visit(body,[],0);const unique=[...new Map(feeds.map(f=>[f.id,f])).values()];if(unique.length>LIMITS.feeds)throw new Error(`OPML contains more than ${LIMITS.feeds} usable feeds. Split the file or remove some entries.`);return {feeds:unique,skipped,duplicates:feeds.length-unique.length};
 }
+
+// A separate, transient view. Do not fall back to article bodies, GUIDs or media.
+export function globeHeadlines(xml){
+  const root=parseDocument(xml).documentElement;
+  const channel=root.localName==='rss' && child(root,'channel');
+  if(!channel) throw Error('Expected the Canada RSS feed.');
+  const seen=new Set(),rows=[];
+  for(const entry of children(channel,'item').slice(0,LIMITS.perFeed)){
+    const url=safeURL(content(entry,'link'),'',true);
+    const title=plainText(content(entry,'title'),400);
+    if(!url||!title||!['www.theglobeandmail.com','theglobeandmail.com'].includes(new URL(url).hostname)||seen.has(url))continue;
+    seen.add(url);
+    rows.push({title,url,summary:plainText(content(entry,'description'))});
+  }
+  if(!rows.length)throw Error('There are no usable headlines in this response.');
+  return rows;
+}

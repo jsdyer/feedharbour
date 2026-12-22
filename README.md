@@ -144,3 +144,7 @@ Follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/
 - [Government of Canada RSS subscription directory](https://www.canada.ca/en/news/subscribe-emails.html)
 
 Reviewed 2026-11-25. These are format/source references, not a snapshot date for visitor-selected feeds. Publisher and retrieval dates are displayed separately in Manage feeds.
+
+## Canada headlines
+
+[Open the Globe and Mail panel](https://coolcode.ca/feedharbour/#globe) and request the current Canada RSS edition. Search the titles and descriptions in memory, then follow the original article link. The preview is separate from subscriptions, read flags, device storage, exports and the scheduled publisher list. Closing the panel discards the results. No article body, illustration, history or date is extracted. The gateway can cache a response for 15 minutes. Recheck the source with scripts/check_feeds.py before changing its location. The separate preview check is recorded in docs/feed-validation.json.

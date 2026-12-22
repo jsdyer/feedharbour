@@ -1,5 +1,5 @@
 import { LIMITS, emptyWorkspace, makeFeed, normalizeWorkspace, addFeeds, mergeCapture, articleGroups, changeArticleState, exportOPML, safeURL, validDate } from './model.mjs';
-import { parseFeed, parseOPML } from './xml.mjs';
+import { parseFeed, parseOPML, globeHeadlines } from './xml.mjs';
 import { normalizeDirectory, directoryMatches, directorySubscriptions } from './directory.mjs';
 import { requestFeed } from './request.mjs';
 const $=s=>document.querySelector(s),storageKey='coolcode:feedharbour:workspace';
@@ -287,4 +287,55 @@ if (smallWebSelection) {
   } catch (error) {
     message(error.message, true);
   }
+}
+
+// This preview has no subscription, saved copy, export or reading flags.
+{
+  const box=$('#globe'),load=$('#globe-load'),status=$('#globe-status'),list=$('#globe-list');
+  const filter=$('#globe-filter'),more=$('#globe-more');
+  let rows=[],count=6,request=null,checked='';
+  function draw(){
+    const q=filter.value.trim().toLowerCase();
+    const matches=rows.filter(x=>(x.title+' '+x.summary).toLowerCase().includes(q));
+    list.replaceChildren();
+    for(const row of matches.slice(0,count)){
+      const item=el('li'),link=el('a',row.title);
+      link.href=row.url;link.target='_blank';link.rel='noreferrer noopener';
+      item.append(link);
+      if(row.summary)item.append(el('p',row.summary));
+      list.append(item);
+    }
+    status.textContent=matches.length
+      ? 'Showing '+list.children.length+' of '+matches.length+' · Feed checked '+dateLabel(checked)
+      : 'No matches in these headlines. Try another word.';
+    more.hidden=matches.length<=count;
+  }
+  function resetPreview(){
+    request?.abort();request=null;rows=[];filter.value='';count=6;list.replaceChildren();
+    status.textContent='';more.hidden=true;$('#globe-search').hidden=true;
+    load.disabled=!config;load.textContent='Load Canadian headlines';
+  }
+  load.disabled=!config;
+  load.onclick=async()=>{
+    resetPreview();
+    const current=request=new AbortController();
+    const timer=setTimeout(()=>current.abort(),20000);
+    status.textContent='Checking the Canada feed…';load.disabled=true;
+    try{
+      const reply=await requestFeed($('#globe-source').href,config,{signal:current.signal});
+      if(current!==request)return;
+      rows=globeHeadlines(reply.data.xml);checked=reply.fetched_at;
+      $('#globe-search').hidden=false;load.textContent='Refresh headlines';draw();
+    }catch{
+      if(current===request)status.textContent='Unable to load the Canada feed. Try the publisher link or check again later.';
+    }finally{
+      clearTimeout(timer);
+      if(current===request){load.disabled=false;request=null;}
+    }
+  };
+  filter.oninput=()=>{count=6;draw();};
+  more.onclick=()=>{count+=6;draw();list.children[count-6]?.querySelector('a')?.focus();};
+  box.ontoggle=()=>{if(!box.open)resetPreview();};
+  window.addEventListener('pagehide',resetPreview);
+  if(location.hash==='#globe')box.open=true;
 }

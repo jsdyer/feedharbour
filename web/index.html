@@ -54,6 +54,15 @@
   <a href="#reading">Reading desk <span id="desk-count"></span></a>
   <a href="#backups">Load or save</a>
 </nav>
+<details id="globe" class="panel">
+<summary><strong>The Globe and Mail</strong> Canada headlines</summary>
+<p>Browse the current <a id="globe-source" href="https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/?outputType=xml" target="_blank" rel="noreferrer noopener">Canada RSS feed</a>. Loading sends the feed address to CoolCode’s shared gateway, which may cache the response for 15 minutes. Search stays in this tab. Close the panel to clear the list.</p>
+<button id="globe-load" type="button" disabled>Load Canadian headlines</button>
+<label hidden id="globe-search">Find a word in this edition<input id="globe-filter" type="search" autocomplete="off" placeholder="Try a city or province"></label>
+<p id="globe-status" role="status"></p>
+<ul id="globe-list"></ul>
+<button id="globe-more" class="secondary" hidden type="button">Show more headlines</button>
+</details>
 <section id="directory" class="directory panel" aria-labelledby="directory-title">
 <div class="section-title"><h2 id="directory-title">Feed directory</h2><button id="directory-toggle" type="button" class="secondary" aria-expanded="true" aria-controls="directory-content">Hide directory</button></div>
 <div id="directory-content">

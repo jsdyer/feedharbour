@@ -1028,5 +1028,21 @@
       "xml_bytes": 5706,
       "ok": true
     }
-  ]
+  ],
+  "transient_preview": {
+    "id": "globe-canada",
+    "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/?outputType=xml",
+    "checked_at": "2026-12-22T10:32:39Z",
+    "route": "production gateway",
+    "http_status": 200,
+    "response_content_type": "application/json; charset=utf-8",
+    "final_url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/?outputType=xml",
+    "fetched_at": "2026-12-22T10:27:57.160Z",
+    "format": "RSS",
+    "feed_title": "The Globe and Mail",
+    "entry_count": 100,
+    "latest_entry_at": "2026-12-22T10:07:21Z",
+    "xml_bytes": 178819,
+    "ok": true
+  }
 }
