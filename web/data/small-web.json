@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-16T05:02:57Z",
+  "checked_at": "2026-12-22T13:23:31Z",
   "captures": {
     "julia-evans": {
       "status": "ok",
-      "checked_at": "2026-12-16T05:02:57Z",
-      "last_success_at": "2026-12-16T05:02:57Z",
+      "checked_at": "2026-12-22T13:23:31Z",
+      "last_success_at": "2026-12-22T13:23:31Z",
       "items": [
         {
           "title": "Replacing the old battery on rechargeable bike lights",
@@ -66,8 +66,8 @@
     },
     "evan-prodromou": {
       "status": "ok",
-      "checked_at": "2026-12-16T05:02:57Z",
-      "last_success_at": "2026-12-16T05:02:57Z",
+      "checked_at": "2026-12-22T13:23:31Z",
+      "last_success_at": "2026-12-22T13:23:31Z",
       "items": [
         {
           "title": "Birthday Inventory 2026",
@@ -129,9 +129,30 @@
     },
     "michael-geist": {
       "status": "ok",
-      "checked_at": "2026-12-16T05:02:57Z",
-      "last_success_at": "2026-12-16T05:02:57Z",
+      "checked_at": "2026-12-22T13:23:31Z",
+      "last_success_at": "2026-12-22T13:23:31Z",
       "items": [
+        {
+          "title": "Expanded Website Blocking and Age Verification for the Internet: How One-Sided Hearings Could Make Bill S-209 Worse and Expand Bill C-34",
+          "url": "https://www.michaelgeist.ca/2026/12/expanded-website-blocking-and-age-verification-for-the-internet-how-one-sided-hearings-could-make-bill-s-209-worse-and-expand-bill-c-34/?utm_source=rss&utm_medium=rss&utm_campaign=expanded-website-blocking-and-age-verification-for-the-internet-how-one-sided-hearings-could-make-bill-s-209-worse-and-expand-bill-c-34",
+          "uid": "https://www.michaelgeist.ca/?p=22700",
+          "published": "2026-12-18T14:30:44Z",
+          "updated": ""
+        },
+        {
+          "title": "Lawful Access vs. Cyber Security: How Bill C-22 Creates the Data Target the Government’s Own Threat Assessment Warns About",
+          "url": "https://www.michaelgeist.ca/2026/12/lawful-access-vs-cyber-security-how-bill-c-22-creates-the-data-target-the-governments-own-threat-assessment-warns-about/?utm_source=rss&utm_medium=rss&utm_campaign=lawful-access-vs-cyber-security-how-bill-c-22-creates-the-data-target-the-governments-own-threat-assessment-warns-about",
+          "uid": "https://www.michaelgeist.ca/?p=22696",
+          "published": "2026-12-17T13:51:51Z",
+          "updated": ""
+        },
+        {
+          "title": "No Report, No Data, Recycled Recommendations: Why Canadians Should Demand Better Than the Government’s Anti-Hate Council Response to the Antisemitism Crisis",
+          "url": "https://www.michaelgeist.ca/2026/12/no-report-no-data-recycled-recommendations-why-canadians-should-demand-better-than-the-governments-anti-hate-council-response-to-the-antisemitism-crisis/?utm_source=rss&utm_medium=rss&utm_campaign=no-report-no-data-recycled-recommendations-why-canadians-should-demand-better-than-the-governments-anti-hate-council-response-to-the-antisemitism-crisis",
+          "uid": "https://www.michaelgeist.ca/?p=22689",
+          "published": "2026-12-16T13:27:36Z",
+          "updated": ""
+        },
         {
           "title": "Lawful Access Clears Parliament: How the Government Ignored Critics, Misled Senators and Left the Fight Over Bill C-22 to the Courts",
           "url": "https://www.michaelgeist.ca/2026/12/lawful-access-clears-parliament-how-the-government-ignored-critics-misled-senators-and-left-the-fight-over-bill-c-22-to-the-courts/?utm_source=rss&utm_medium=rss&utm_campaign=lawful-access-clears-parliament-how-the-government-ignored-critics-misled-senators-and-left-the-fight-over-bill-c-22-to-the-courts",
@@ -166,33 +187,12 @@
           "uid": "https://www.michaelgeist.ca/?p=22658",
           "published": "2026-12-09T13:34:29Z",
           "updated": ""
-        },
-        {
-          "title": "The Bill C-34 Censorship Question: How to Address Online Harms and Fix the Freedom of Expression Risks",
-          "url": "https://www.michaelgeist.ca/2026/12/the-bill-c-34-censorship-question-how-to-address-online-harms-and-fix-the-freedom-of-expression-risks/?utm_source=rss&utm_medium=rss&utm_campaign=the-bill-c-34-censorship-question-how-to-address-online-harms-and-fix-the-freedom-of-expression-risks",
-          "uid": "https://www.michaelgeist.ca/?p=22652",
-          "published": "2026-12-08T13:55:34Z",
-          "updated": ""
-        },
-        {
-          "title": "The Law Bytes Podcast, Episode 285: Keldon Bester Makes Sense of the Quebecor Bid for Telus and Canadian Competition Law",
-          "url": "https://www.michaelgeist.ca/2026/12/the-law-bytes-podcast-episode-285-keldon-bester-makes-sense-of-the-quebecor-bid-for-telus-and-canadian-competition-law/?utm_source=rss&utm_medium=rss&utm_campaign=the-law-bytes-podcast-episode-285-keldon-bester-makes-sense-of-the-quebecor-bid-for-telus-and-canadian-competition-law",
-          "uid": "https://www.michaelgeist.ca/?p=22648",
-          "published": "2026-12-07T13:00:34Z",
-          "updated": ""
-        },
-        {
-          "title": "Removing the Guardrails: Government Rejects Necessary and Proportionate Standard for Bill C-22 Metadata Retention",
-          "url": "https://www.michaelgeist.ca/2026/12/removing-the-guardrails-government-rejects-necessary-and-proportionate-standard-for-bill-c-22-metadata-retention/?utm_source=rss&utm_medium=rss&utm_campaign=removing-the-guardrails-government-rejects-necessary-and-proportionate-standard-for-bill-c-22-metadata-retention",
-          "uid": "https://www.michaelgeist.ca/?p=22639",
-          "published": "2026-12-05T14:52:53Z",
-          "updated": ""
         }
       ]
     },
     "miss604": {
-      "status": "ok",
-      "checked_at": "2026-12-16T05:02:57Z",
+      "status": "unavailable",
+      "checked_at": "2026-12-22T13:23:31Z",
       "last_success_at": "2026-12-16T05:02:57Z",
       "items": [
         {
@@ -255,8 +255,8 @@
     },
     "hans-on-the-bike": {
       "status": "ok",
-      "checked_at": "2026-12-16T05:02:57Z",
-      "last_success_at": "2026-12-16T05:02:57Z",
+      "checked_at": "2026-12-22T13:23:31Z",
+      "last_success_at": "2026-12-22T13:23:31Z",
       "items": [
         {
           "title": "Does anyone actually bike on Merivale Road?",
@@ -318,63 +318,63 @@
     },
     "the-tyee": {
       "status": "ok",
-      "checked_at": "2026-12-16T05:02:57Z",
-      "last_success_at": "2026-12-16T05:02:57Z",
+      "checked_at": "2026-12-22T13:23:31Z",
+      "last_success_at": "2026-12-22T13:23:31Z",
       "items": [
         {
-          "title": "How a Chaotic Arrest at a Busy Tim Hortons Turned Deadly",
-          "url": "https://thetyee.ca/News/2026/12/16/How-Chaotic-Arrest-Turned-Deadly/",
-          "uid": "https://thetyee.ca/News/2026/12/16/How-Chaotic-Arrest-Turned-Deadly/",
-          "published": "2026-12-16T08:40:00Z",
+          "title": "Grab a Plate! It’s The Tyee’s Winter Kitchen",
+          "url": "https://thetyee.ca/Culture/2026/12/22/Tyee-Winter-Kitchen/",
+          "uid": "https://thetyee.ca/Culture/2026/12/22/Tyee-Winter-Kitchen/",
+          "published": "2026-12-22T08:40:00Z",
           "updated": ""
         },
         {
-          "title": "BC Trees Are Being Chipped and Burned in Japan",
-          "url": "https://thetyee.ca/News/2026/12/16/BC-Trees-Chipped-Burned-Japan/",
-          "uid": "https://thetyee.ca/News/2026/12/16/BC-Trees-Chipped-Burned-Japan/",
-          "published": "2026-12-16T08:10:00Z",
+          "title": "BC’s Mountain Goats Are Disappearing. Here’s What We Can Do",
+          "url": "https://thetyee.ca/News/2026/12/22/BC-Mountain-Goats-Disappearing/",
+          "uid": "https://thetyee.ca/News/2026/12/22/BC-Mountain-Goats-Disappearing/",
+          "published": "2026-12-22T08:30:00Z",
           "updated": ""
         },
         {
-          "title": "EllisDon Faces Court Challenge over Crane Safety",
-          "url": "https://thetyee.ca/News/2026/12/16/EllisDon-Court-Challenge-Crane-Safety/",
-          "uid": "https://thetyee.ca/News/2026/12/16/EllisDon-Court-Challenge-Crane-Safety/",
-          "published": "2026-12-16T08:10:00Z",
+          "title": "Why Does a Victoria Castle Avoid a Robber Baron’s (Fascinating) Villainy?",
+          "url": "https://thetyee.ca/Opinion/2026/12/22/Victoria-Castle-Robber-Baron/",
+          "uid": "https://thetyee.ca/Opinion/2026/12/22/Victoria-Castle-Robber-Baron/",
+          "published": "2026-12-22T08:20:00Z",
           "updated": ""
         },
         {
-          "title": "A New Drug Has Overtaken Fentanyl in Toxic Drug Deaths",
-          "url": "https://thetyee.ca/News/2026/12/15/New-Drug-Overtakes-Fentanyl-Toxic-Drug-Deaths/",
-          "uid": "https://thetyee.ca/News/2026/12/15/New-Drug-Overtakes-Fentanyl-Toxic-Drug-Deaths/",
-          "published": "2026-12-15T20:17:00Z",
+          "title": "Jury Proposes 18 Changes After Jared Lowndes Inquest",
+          "url": "https://thetyee.ca/News/2026/12/22/Jury-Proposes-18-Changes-Jared-Lowndes-Inquest/",
+          "uid": "https://thetyee.ca/News/2026/12/22/Jury-Proposes-18-Changes-Jared-Lowndes-Inquest/",
+          "published": "2026-12-22T08:10:00Z",
           "updated": ""
         },
         {
-          "title": "Yes, Carney Predicts Climate Catastrophe",
-          "url": "https://thetyee.ca/Analysis/2026/12/15/Carney-Predicts-Climate-Catastrophe/",
-          "uid": "https://thetyee.ca/Analysis/2026/12/15/Carney-Predicts-Climate-Catastrophe/",
-          "published": "2026-12-15T08:40:00Z",
+          "title": "Questions Mount About Alberta Government’s Massive Data Breach",
+          "url": "https://thetyee.ca/Opinion/2026/12/21/Alberta-Data-Breach-Questions-Mount/",
+          "uid": "https://thetyee.ca/Opinion/2026/12/21/Alberta-Data-Breach-Questions-Mount/",
+          "published": "2026-12-21T20:25:00Z",
           "updated": ""
         },
         {
-          "title": "The Notwithstanding Clause Isn’t the Real Threat You Should Fear",
-          "url": "https://thetyee.ca/Analysis/2026/12/15/Notwithstanding-Clause-Real-Threat/",
-          "uid": "https://thetyee.ca/Analysis/2026/12/15/Notwithstanding-Clause-Real-Threat/",
-          "published": "2026-12-15T08:30:00Z",
+          "title": "The BC Conservatives’ Master Class in Sidelining Members",
+          "url": "https://thetyee.ca/Opinion/2026/12/21/BC-Conservatives-Sidelining-Members/",
+          "uid": "https://thetyee.ca/Opinion/2026/12/21/BC-Conservatives-Sidelining-Members/",
+          "published": "2026-12-21T08:40:00Z",
           "updated": ""
         },
         {
-          "title": "Corporate Consultants Win and Patients Lose in Alberta Health Restructuring",
-          "url": "https://thetyee.ca/Analysis/2026/12/15/Corporate-Consultants-Alberta-Health-Restructuring/",
-          "uid": "https://thetyee.ca/Analysis/2026/12/15/Corporate-Consultants-Alberta-Health-Restructuring/",
-          "published": "2026-12-15T08:10:00Z",
+          "title": "Love It or Hate It? We Can’t Agree on BC’s Time Change",
+          "url": "https://thetyee.ca/Opinion/2026/12/21/Love-It-Hate-It-BC-Time-Change/",
+          "uid": "https://thetyee.ca/Opinion/2026/12/21/Love-It-Hate-It-BC-Time-Change/",
+          "published": "2026-12-21T08:30:00Z",
           "updated": ""
         },
         {
-          "title": "Please Advise! Will Canadian Spies Be Licensed to Kill?",
-          "url": "https://thetyee.ca/Opinion/2026/12/14/Please-Advise-Will-Canadian-Spies-Be-Licensed-to-Kill/",
-          "uid": "https://thetyee.ca/Opinion/2026/12/14/Please-Advise-Will-Canadian-Spies-Be-Licensed-to-Kill/",
-          "published": "2026-12-14T20:30:00Z",
+          "title": "You Paid for a Rental Tower. A Private Fund Gets to Keep It",
+          "url": "https://thetyee.ca/Analysis/2026/12/21/You-Paid-Rental-Tower-Private-Fund-Gets-Keep-It/",
+          "uid": "https://thetyee.ca/Analysis/2026/12/21/You-Paid-Rental-Tower-Private-Fund-Gets-Keep-It/",
+          "published": "2026-12-21T08:20:00Z",
           "updated": ""
         }
       ]
